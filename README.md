@@ -29,6 +29,10 @@ error: report.tex:5: Undefined control sequence
 Tectonic runs TeX, BibTeX and makeindex as many times as the document needs. Pass `outdir` to put the PDF and the
 log elsewhere: `compile("report.tex"; outdir = "build")`.
 
+Pass `searchpath`, a list of folders, for files kept outside the document's folder, such as a shared `.bib`:
+`compile("report.tex"; searchpath = ["/path/to/library"])` lets `\bibliography{pollis}` find
+`/path/to/library/pollis.bib`. Pollis passes the folder of its own library, pollis.bib, this way.
+
 The first compile downloads the TeX files a document needs, about a minute; `PollisTeX.warmup()` does it ahead of
 time with a small article and beamer slides.
 

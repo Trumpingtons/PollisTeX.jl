@@ -109,14 +109,16 @@ end
 const PROBLEM = r"^(?<kind>error|warning): (?<file>[^:\n]+?):(?<line>\d+): (?<message>.*)$"
 
 """
-	compile(file; outdir = dirname(file)) -> Result
+	compile(file; outdir = dirname(file), searchpath = String[]) -> Result
 
 Typesets a .tex file with Tectonic, which runs TeX, BibTeX and makeindex as many times as needed. The PDF and
-the log go to `outdir`. TeX packages the document uses are downloaded the first time; the progress, reported
-through ProgressLogging, shows in the status bar of Pollis or VS Code. The errors and warnings come back with the
-line they point to, for whoever writes the file to fix them.
+the log go to `outdir`. The folders in `searchpath` are searched for the files the document reads (after its own
+folder), such as a `.bib` file: Pollis passes the folder of its library of references, `pollis.bib`, so any
+document can use `\\bibliography{pollis}`. TeX packages the document uses are downloaded the first time; the
+progress, reported through ProgressLogging, shows in the status bar of Pollis or VS Code. The errors and warnings
+come back with the line they point to, for whoever writes the file to fix them.
 """
-function compile(file::AbstractString; outdir::AbstractString = dirname(abspath(file)))
+function compile(file::AbstractString; outdir::AbstractString = dirname(abspath(file)), searchpath = String[])
 	file = abspath(file)
 	isfile(file) || throw(ArgumentError("No such file: $file"))
 	program = tectonic()
@@ -125,7 +127,8 @@ function compile(file::AbstractString; outdir::AbstractString = dirname(abspath(
 	problems = Problem[]
 	succeeded = @withprogress name = "Compiling $(basename(file))" begin
 		pipe = Pipe()
-		process = run(pipeline(ignorestatus(`$program --keep-logs --outdir $outdir $file`); stdout = pipe, stderr = pipe); wait = false)
+		search = [`-Z search-path=$(abspath(dir))` for dir in searchpath]
+		process = run(pipeline(ignorestatus(`$program --keep-logs $(search...) --outdir $outdir $file`); stdout = pipe, stderr = pipe); wait = false)
 		close(pipe.in)
 		downloads = 0
 		for line in eachline(pipe)
