@@ -34,7 +34,7 @@ The model is $y = \beta_0 + \beta_1 x + \varepsilon$.
 		@test (r.pdf, r.problems) == (joinpath(dir, "cited.pdf"), PollisTeX.Problem[])
 	end
 	@testset "styles" begin
-		@test [s.name for s in styles()] == ["pollis", "tufte"]
+		@test [s.name for s in styles()] == ["classic", "pollis", "tufte"]
 		mktempdir() do dir
 			document = raw"""
 				\documentclass[style=STYLE, 11pt]{pollis}

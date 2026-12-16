@@ -1,5 +1,9 @@
 # The styles of \documentclass[style=NAME]{pollis}, each a class pollisstyle-NAME.cls in this folder
 
+[classic]
+title = "Classic"
+description = "The look of the classic LaTeX textbook: Latin Modern, the Computer Modern of TeX, on one centred column, numbered headings in bold, a running head with the section and the page, notes as footnotes, algorithms between rules; black, with links in dark blue."
+
 [pollis]
 title = "Pollis"
 description = "The look of the Pollis vignettes: Source Sans Pro on one column of A4, headings in navy with amber numbers, key facts and boxes in pale blue, notes as footnotes."

@@ -23,8 +23,8 @@ shared `.bib`.
 
 `\documentclass[style=NAME]{pollis}` chooses one of the styles `styles()` lists.
 Every style knows the same commands (`\maketitle`, the `factsheet`, `\sidenote`, `marginfigure` and others), so a
-document changes its look by changing its style alone: `pollis`, the look of the Pollis vignettes, or `tufte`, the
-layout of Edward Tufte's books, with a wide margin for notes and figures.
+document changes its look by changing its style alone: `pollis`, the look of the Pollis vignettes, `tufte`, the
+layout of Edward Tufte's books, with a wide margin for notes and figures, or `classic`, the classic LaTeX textbook.
 
 `citations=NAME` chooses how `\citet`, `\citep` and `\bibliography` look: `econometrica`, `jf`, `jfe`, `aer`, `apa`,
 `chicago`, `ieee` or `pollis`, which `citations()` lists. The vignette shows each.

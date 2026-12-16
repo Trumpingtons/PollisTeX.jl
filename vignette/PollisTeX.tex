@@ -35,7 +35,7 @@
 \fact{Purpose}{To typeset LaTeX documents from Julia with nothing else to install, and to give them a look chosen
   by name: the vignettes, reports and books of Pollis, and any document of the user's.}
 \fact{Styles}{Pollis, the look of the Pollis vignettes; Tufte, the layout of Edward Tufte's books, with a wide margin
-  for notes, captions and small figures.}
+  for notes, captions and small figures; Classic, the look of the classic LaTeX textbook, in Latin Modern.}
 \fact{Citations}{Econometrica, The Journal of Finance, Journal of Financial Economics, American Economic Review, APA
   (7th edition), Chicago (author-date), IEEE and the Pollis vignettes' own, each chosen by name.}
 \fact{Package}{\package{PollisTeX}{https://github.com/Trumpingtons/PollisTeX.jl}, MIT. It runs Tectonic
@@ -92,33 +92,34 @@ document with an error that names it.
 Every style knows the same commands, so a document changes its look by changing its style alone. Each style sets them
 in its own way:
 
-\begin{valuetable}{>{\raggedright\arraybackslash}p{36mm}LL}
-Command & Pollis & Tufte\\\midrule
-\fn{\textbackslash title}, \fn{\textbackslash subtitle}, \fn{\textbackslash kicker} & The topic in amber capitals, the title in navy, the line below it in grey & The topic in small capitals, the title in italics\\
-\fn{\textbackslash series} & The Pollis logo and the series at the head of the page & The series above the title, the logo in the margin\\
-\fn{\textbackslash author}, \fn{\textbackslash date}, \fn{\textbackslash license}, \fn{\textbackslash credit}, \fn{\textbackslash contact} & At the foot of the last page, with \fn{\textbackslash makecredit} & The author and date below the title as well\\
-\fn{factsheet}, \fn{\textbackslash fact} & Key facts in a pale blue box & Key facts between two thin rules\\
-\fn{\textbackslash part}, \fn{\textbackslash section}, \fn{\textbackslash subsection} & Bold, numbers in amber, an amber rule below each part & Italics, numbers in dark red\\
-\fn{\textbackslash appendix}, \fn{\textbackslash backmatter}, \fn{\textbackslash mainmatter} & The Appendix lettered A, B...; the back matter unnumbered; the text from an odd page & The same\\
-\fn{\textbackslash sidenote}, \fn{\textbackslash footnote} & A footnote & A numbered note in the margin\\
-\fn{\textbackslash marginnote} & An unnumbered footnote & An unnumbered note in the margin\\
-\fn{figure}, \fn{table} & A float, its caption below & Set where it is written, its caption in the margin\\
-\fn{marginfigure}, \fn{margintable} & In the text, 45~mm wide, its caption beside it & In the margin, its caption below\\
-\fn{algorithm}, \fn{example} & A pale box and a box with an amber rule, the caption above & A shaded box and one between rules, the caption in the margin\\
-\fn{fullwidth} & The text's width & The text and the margin\\
-\fn{pbox}, \fn{nbox}, \fn{valuetable} & Boxes in pale blue and navy; a table with rules & A rule on the left and a shaded box; the same table\\
+\begin{valuetable}{>{\raggedright\arraybackslash}p{30mm}LLL}
+Command & Pollis & Tufte & Classic\\\midrule
+\fn{\textbackslash title}, \fn{\textbackslash subtitle}, \fn{\textbackslash kicker} & The topic in amber capitals, the title in navy, the line below it in grey & The topic in small capitals, the title in italics & Centred: the topic in small capitals, the title, the line below it in italics\\
+\fn{\textbackslash series} & The Pollis logo and the series at the head of the page & The series above the title, the logo in the margin & The logo and the series above the title\\
+\fn{\textbackslash author}, \fn{\textbackslash date}, \fn{\textbackslash license}, \fn{\textbackslash credit}, \fn{\textbackslash contact} & At the foot of the last page, with \fn{\textbackslash makecredit} & The author and date below the title as well & The author and date below the title as well\\
+\fn{factsheet}, \fn{\textbackslash fact} & Key facts in a pale blue box & Key facts between two thin rules & Key facts set as an abstract, each label in bold\\
+\fn{\textbackslash part}, \fn{\textbackslash section}, \fn{\textbackslash subsection} & Bold, numbers in amber, an amber rule below each part & Italics, numbers in dark red & Bold; parts centred, in the running text\\
+\fn{\textbackslash appendix}, \fn{\textbackslash backmatter}, \fn{\textbackslash mainmatter} & The Appendix lettered A, B...; the back matter unnumbered; the text from an odd page & The same & The same, the back matter in the running text\\
+\fn{\textbackslash sidenote}, \fn{\textbackslash footnote} & A footnote & A numbered note in the margin & A footnote\\
+\fn{\textbackslash marginnote} & An unnumbered footnote & An unnumbered note in the margin & An unnumbered footnote\\
+\fn{figure}, \fn{table} & A float, its caption below & Set where it is written, its caption in the margin & A float, its caption below\\
+\fn{marginfigure}, \fn{margintable} & In the text, 45~mm wide, its caption beside it & In the margin, its caption below & In the text, 45~mm wide, its caption beside it\\
+\fn{algorithm}, \fn{example} & A pale box and a box with an amber rule, the caption above & A shaded box and one between rules, the caption in the margin & An algorithm between rules, its caption at its head; an example as a theorem, ending with a square\\
+\fn{fullwidth} & The text's width & The text and the margin & The text's width\\
+\fn{pbox}, \fn{nbox}, \fn{valuetable} & Boxes in pale blue and navy; a table with rules & A rule on the left and a shaded box; the same table & A framed box and a shaded box; the same table\\
 \end{valuetable}
 
 The colours a document of the Pollis style names (\fn{navy}, \fn{deepamber} and the others) are given in every style,
 so that a document written for one compiles in the others unchanged.
 
 \section{The styles side by side}
-Figures~\ref{fig:pollis} and~\ref{fig:tufte} show the first four pages of the same document, a short account of
+Figures~\ref{fig:pollis}, \ref{fig:tufte} and~\ref{fig:classic} show the first four pages of the same document, a short account of
 gradient descent, in each style. It has a fact sheet and a table of contents, two parts, an equation, footnotes with
 mathematics, a portrait, a diagram, a plot of the iterates and one of the loss, a table, an algorithm in Julia, a
 worked example and references. In the Pollis style the notes go to the foot of the page and the figures for the margin
 into the text, beside their captions; in the Tufte style the notes, the captions, the portrait, the table and the plot
-of the loss go to the margin, beside the text they belong to.
+of the loss go to the margin, beside the text they belong to; the classic style sets them as the Pollis style does, in
+another type and with the parts in the running text.
 
 \begin{figure}[ht]
   \fourpages{resources/gallery/example-pollis.pdf}
@@ -141,6 +142,19 @@ Kochenderfer and Wheeler set their textbooks of algorithms in this layout, each 
 caption in the margin (\nmcite{kochenderfer2019}{Kochenderfer and Wheeler, 2019};
 \nmcite{kochenderfer2022}{Kochenderfer, Wheeler and Wray, 2022}); the Tufte style of PollisTeX sets algorithms and
 examples the same way.
+
+\clearpage
+\begin{figure}[ht]
+  \fourpages{resources/gallery/example-classic.pdf}
+  \caption{The classic style: Latin Modern on one centred column, numbered headings in bold, a running head with the
+  section and the page above a thin rule, footnotes, captions below; black, with links in dark blue.}
+  \label{fig:classic}
+\end{figure}
+
+The classic style is the look most books and papers set in LaTeX have had: Latin Modern, a version of the Computer
+Modern typefaces Donald Knuth drew for TeX (\nmcite{knuth1986}{Knuth, 1986}), for the text and the mathematics; bold
+numbered headings; a running head; notes at the foot of the page; figures and tables that float, their captions below
+them; algorithms between rules and examples set as theorems are.
 
 \section{How the gallery is made}
 The example is one file, \fn{resources/gallery/example.tex}, written for the Pollis style. The script beside it,
@@ -197,6 +211,8 @@ beside it typesets them in each citation style and writes what is shown here, \f
 {\footnotesize\raggedright\setlength{\parskip}{1pt}
 \nmref{daly2010}{Daly, P. W. (2010). \emph{Natural Sciences Citations and References (Author-Year and Numerical
 Schemes)}, natbib version 8.31b. LaTeX package. \url{https://ctan.org/pkg/natbib}}
+\nmref{knuth1986}{Knuth, D. E. (1986). \emph{Computers \& Typesetting, Volume E: Computer Modern Typefaces}.
+Addison-Wesley.}
 \nmref{kochenderfer2019}{Kochenderfer, M. J. and Wheeler, T. A. (2019). \emph{Algorithms for Optimization}. MIT
 Press.}
 \nmref{kochenderfer2022}{Kochenderfer, M. J., Wheeler, T. A. and Wray, K. H. (2022). \emph{Algorithms for Decision
