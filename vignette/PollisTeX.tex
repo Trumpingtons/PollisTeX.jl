@@ -1,0 +1,163 @@
+% Pollis Domain Packages: PollisTeX.jl
+% Compile from this folder with: julia -e 'using PollisTeX; display(compile("PollisTeX.tex"))'
+% The gallery's pages are those of resources/gallery/example-NAME.pdf, which resources/gallery/gallery.jl typesets.
+\documentclass{pollis}
+
+\title{PollisTeX: LaTeX documents from Julia, in styles to choose from}
+\subtitle{A self-contained TeX engine, Tectonic, run from Julia, and document styles that change the look of a document
+  without changing its text}
+\kicker{Typesetting}
+\series{Domain Packages}
+\author{2026 Antonio Saragga Seabra}
+\date{17 December 2026}
+\license{MIT}
+\contact{contact@pollis.org}
+\credit{Package written and checked with Claude Code (Anthropic) in Pollis. Tectonic is distributed under the MIT
+  licence by the Tectonic Project.}
+
+% Four pages of a document, side by side, each framed
+\newcommand{\pagethumb}[2]{\fcolorbox{soft!45}{white}{\includegraphics[page=#2,width=40.5mm]{#1}}}
+\newcommand{\fourpages}[1]{%
+  \setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.3pt}%
+  \pagethumb{#1}{1}\hfill\pagethumb{#1}{2}\hfill\pagethumb{#1}{3}\hfill\pagethumb{#1}{4}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+\maketitle
+
+\begin{factsheet}
+\fact{Purpose}{To typeset LaTeX documents from Julia with nothing else to install, and to give them a look chosen
+  by name: the vignettes, reports and books of Pollis, and any document of the user's.}
+\fact{Styles}{Pollis, the look of the Pollis vignettes; Tufte, the layout of Edward Tufte's books, with a wide margin
+  for notes, captions and small figures.}
+\fact{Package}{\package{PollisTeX}{https://github.com/Trumpingtons/PollisTeX.jl}, MIT. It runs Tectonic
+  (\nmcite{tectonic2026}{Tectonic Project, 2026}), downloaded the first time it is needed.}
+\fact{Checked}{The same document compiled in every style with no error or warning; an unknown style refused with an
+  error that names it; Spinther's vignette, written for the Pollis style, the same page for page as before.}
+\end{factsheet}
+
+\tableofcontents
+
+\part{The package}
+
+\section{What PollisTeX does}
+PollisTeX runs Tectonic, a TeX engine that is one program (\nmcite{tectonic2026}{Tectonic Project, 2026}). The
+program is downloaded the first time it is needed, about 22~MB, and checked against the SHA-256 in the package's
+\fn{Artifacts.toml}; Tectonic downloads the TeX packages a document uses as it meets them and keeps them, so the first
+document takes a minute or so and later ones a few seconds. Tectonic runs XeTeX, so a document can use Unicode and the
+fonts of the computer, and it runs TeX, BibTeX and makeindex as many times as the document needs.
+
+Pollis typesets its documents with it: the vignettes of \menupath{Help\gt Documentation\gt Package Vignettes},
+compiled from their LaTeX sources the first time they are opened; the reports and slides of the \menupath{Export}
+menu of a notebook (\menupath{LaTeX Report...} and \menupath{Beamer Slides...}); and any \fn{.tex} file, with the
+\menupath{Compile LaTeX} button of its editor.
+
+\section{Compiling a document}
+\begin{verbatim}
+using PollisTeX
+
+r = compile("report.tex")   # the PDF and the log go next to it
+r.pdf                       # the PDF, or nothing if there were errors
+r.problems                  # the errors and warnings, each with its file and line
+\end{verbatim}
+A document that does not compile returns its errors, each with the file and line it points to, and no PDF. The keyword
+\fn{outdir} puts the PDF and the log in another folder; \fn{searchpath}, a list of folders, holds the files a document
+reads that are not in its own folder, such as a shared \fn{.bib} file. \fn{PollisTeX.warmup()} typesets a small article
+and beamer slides, so that Tectonic downloads the TeX files most documents need ahead of time.
+
+\part{Styles}
+
+\section{Choosing a style}
+A document chooses its style in its first line:
+\begin{verbatim}
+\documentclass[style=tufte]{pollis}
+\end{verbatim}
+\fn{\textbackslash documentclass\{pollis\}} alone is the Pollis style. The other options go to the style:
+\fn{11pt}, \fn{letterpaper} or \fn{twoside}. Each style is a LaTeX class of its own, \fn{pollisstyle-NAME.cls}, in the
+\fn{styles} folder of the package, which \fn{compile} always searches after the document's own folder: a file of the
+same name beside the document is read instead. \fn{PollisTeX.styles()} lists the styles, each with its name, a title
+and a description of its look, so that a program can offer them to choose from. A style that does not exist stops the
+document with an error that names it.
+
+\section{The commands of every style}
+Every style knows the same commands, so a document changes its look by changing its style alone. Each style sets them
+in its own way:
+
+\begin{valuetable}{>{\raggedright\arraybackslash}p{36mm}LL}
+Command & Pollis & Tufte\\\midrule
+\fn{\textbackslash title}, \fn{\textbackslash subtitle}, \fn{\textbackslash kicker} & The topic in amber capitals, the title in navy, the line below it in grey & The topic in small capitals, the title in italics\\
+\fn{\textbackslash series} & The Pollis logo and the series at the head of the page & The series above the title, the logo in the margin\\
+\fn{\textbackslash author}, \fn{\textbackslash date}, \fn{\textbackslash license}, \fn{\textbackslash credit}, \fn{\textbackslash contact} & At the foot of the last page, with \fn{\textbackslash makecredit} & The author and date below the title as well\\
+\fn{factsheet}, \fn{\textbackslash fact} & Key facts in a pale blue box & Key facts between two thin rules\\
+\fn{\textbackslash part}, \fn{\textbackslash section}, \fn{\textbackslash subsection} & Bold, numbers in amber, an amber rule below each part & Italics, numbers in dark red\\
+\fn{\textbackslash appendix}, \fn{\textbackslash backmatter}, \fn{\textbackslash mainmatter} & The Appendix lettered A, B...; the back matter unnumbered; the text from an odd page & The same\\
+\fn{\textbackslash sidenote}, \fn{\textbackslash footnote} & A footnote & A numbered note in the margin\\
+\fn{\textbackslash marginnote} & An unnumbered footnote & An unnumbered note in the margin\\
+\fn{figure}, \fn{table} & A float, its caption below & Set where it is written, its caption in the margin\\
+\fn{marginfigure}, \fn{margintable} & In the text, 45~mm wide, its caption beside it & In the margin, its caption below\\
+\fn{algorithm}, \fn{example} & A pale box and a box with an amber rule, the caption above & A shaded box and one between rules, the caption in the margin\\
+\fn{fullwidth} & The text's width & The text and the margin\\
+\fn{pbox}, \fn{nbox}, \fn{valuetable} & Boxes in pale blue and navy; a table with rules & A rule on the left and a shaded box; the same table\\
+\end{valuetable}
+
+The colours a document of the Pollis style names (\fn{navy}, \fn{deepamber} and the others) are given in every style,
+so that a document written for one compiles in the others unchanged.
+
+\section{The styles side by side}
+Figures~\ref{fig:pollis} and~\ref{fig:tufte} show the first four pages of the same document, a short account of
+gradient descent, in each style. It has a fact sheet and a table of contents, two parts, an equation, footnotes with
+mathematics, a portrait, a diagram, a plot of the iterates and one of the loss, a table, an algorithm in Julia, a
+worked example and references. In the Pollis style the notes go to the foot of the page and the figures for the margin
+into the text, beside their captions; in the Tufte style the notes, the captions, the portrait, the table and the plot
+of the loss go to the margin, beside the text they belong to.
+
+\begin{figure}[ht]
+  \fourpages{resources/gallery/example-pollis.pdf}
+  \caption{The Pollis style: Source Sans Pro on one column of A4, headings in navy with amber numbers, key facts and
+  boxes in pale blue, notes as footnotes. The look of the Pollis vignettes.}
+  \label{fig:pollis}
+\end{figure}
+
+\begin{figure}[ht]
+  \fourpages{resources/gallery/example-tufte.pdf}
+  \caption{The Tufte style: a narrow column of text in TeX Gyre Pagella beside a wide margin that holds the sidenotes,
+  the captions and the small figures; headings in italics and small capitals; black, with one dark red.}
+  \label{fig:tufte}
+\end{figure}
+
+The Tufte style follows the layout Edward Tufte gave his books on the display of information
+(\nmcite{tufte1983}{Tufte, 1983}; \nmcite{tufte1990}{Tufte, 1990}; \nmcite{tufte1997}{Tufte, 1997}): the eye stays on
+the page, since what explains the text sits beside it rather than at the foot of the page or at the end of the book.
+Kochenderfer and Wheeler set their textbooks of algorithms in this layout, each algorithm and each example with its
+caption in the margin (\nmcite{kochenderfer2019}{Kochenderfer and Wheeler, 2019};
+\nmcite{kochenderfer2022}{Kochenderfer, Wheeler and Wray, 2022}); the Tufte style of PollisTeX sets algorithms and
+examples the same way.
+
+\section{How the gallery is made}
+The example is one file, \fn{resources/gallery/example.tex}, written for the Pollis style. The script beside it,
+\fn{gallery.jl}, computes its values in Julia, prints them, then writes a copy of the example for each style
+\fn{PollisTeX.styles()} lists, with that style in its first line, and compiles it with PollisTeX: the PDFs
+\fn{example-NAME.pdf} are the pages shown here. The values are those of gradient descent on
+$f(x, y) = (x^2 + 10y^2)/2$ from $(10, 1)$: the number of steps until the gradient is smaller than $10^{-6}$ for seven
+step sizes, from 798 for $\eta = 0.02$ to 82 for $\eta = 0.18$, the path of the first ten steps for $\eta = 0.15$, and
+the loss along the first 60 steps. The portrait of Cauchy is a lithograph by Z.~Belliard in the Wellcome Collection,
+under the CC BY 2.0 licence.
+
+\backmatter
+\section{References}
+{\footnotesize\raggedright\setlength{\parskip}{1pt}
+\nmref{kochenderfer2019}{Kochenderfer, M. J. and Wheeler, T. A. (2019). \emph{Algorithms for Optimization}. MIT
+Press.}
+\nmref{kochenderfer2022}{Kochenderfer, M. J., Wheeler, T. A. and Wray, K. H. (2022). \emph{Algorithms for Decision
+Making}. MIT Press.}
+\nmref{tectonic2026}{Tectonic Project (2026). \emph{Tectonic: a modernized, complete, self-contained TeX/LaTeX engine}, version 0.17.0.
+Software, MIT licence. \url{https://tectonic-typesetting.github.io}}
+\nmref{tufte1983}{Tufte, E. R. (1983). \emph{The Visual Display of Quantitative Information}. Graphics Press.}
+\nmref{tufte1990}{Tufte, E. R. (1990). \emph{Envisioning Information}. Graphics Press.}
+\nmref{tufte1997}{Tufte, E. R. (1997). \emph{Visual Explanations: Images and Quantities, Evidence and Narrative}.
+Graphics Press.}
+}
+
+\makecredit
+\end{document}

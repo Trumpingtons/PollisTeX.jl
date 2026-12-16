@@ -34,18 +34,28 @@ The model is $y = \beta_0 + \beta_1 x + \varepsilon$.
 		@test (r.pdf, r.problems) == (joinpath(dir, "cited.pdf"), PollisTeX.Problem[])
 	end
 	@testset "styles" begin
-		@test [s.name for s in styles()] == ["pollis"]
+		@test [s.name for s in styles()] == ["pollis", "tufte"]
 		mktempdir() do dir
 			document = raw"""
-				\documentclass[style=pollis, 11pt]{pollis}
+				\documentclass[style=STYLE, 11pt]{pollis}
 				\title{A report} \subtitle{Its line} \kicker{Topic} \series{Domain Packages} \author{A. Reader} \license{MIT}
 				\begin{document}
 				\maketitle
 				\begin{factsheet}\fact{Data}{Daily.}\fact{Model}{GARCH.}\end{factsheet}
 				\tableofcontents
 				\part{Results}
-				\section{The model}Text.\sidenote{A note.}
+				\section{The model}Text.\sidenote{A note.}\footnote{Another.} More.\marginnote{An unnumbered note.}
 				\begin{pbox}{Key point}Persistent.\end{pbox}
+				\begin{figure}\rule{2cm}{1cm}\caption{A figure.}\end{figure}
+				\begin{marginfigure}\rule{2cm}{1cm}\caption{In the margin.}\end{marginfigure}
+				\begin{margintable}\begin{tabular}{lr}a & 1\end{tabular}\caption{A table.}\end{margintable}
+				\begin{algorithm}{A loop.}
+				\begin{verbatim}
+				x = x - eta * grad(x)
+				\end{verbatim}
+				\end{algorithm}
+				\begin{example}{Two steps.}From 10 to 9.\end{example}
+				\begin{fullwidth}Across the page.\end{fullwidth}
 				\appendix
 				\section{Data}
 				\backmatter
@@ -53,12 +63,14 @@ The model is $y = \beta_0 + \beta_1 x + \varepsilon$.
 				\makecredit
 				\end{document}
 				"""
-			styled = joinpath(dir, "styled.tex")
-			write(styled, document)
-			r = compile(styled)
-			@test (r.pdf, r.problems) == (joinpath(dir, "styled.pdf"), PollisTeX.Problem[])
+			for style in styles()
+				styled = joinpath(dir, "styled-$(style.name).tex")
+				write(styled, replace(document, "STYLE" => style.name))
+				r = compile(styled)
+				@test (style.name, r.pdf, r.problems) == (style.name, joinpath(dir, "styled-$(style.name).pdf"), PollisTeX.Problem[])
+			end
 			unknown = joinpath(dir, "unknown.tex")
-			write(unknown, replace(document, "style=pollis, 11pt" => "style=nosuch"))
+			write(unknown, replace(document, "style=STYLE, 11pt" => "style=nosuch"))
 			r = compile(unknown)
 			@test (r.pdf, r.problems) == (nothing, [PollisTeX.Problem(:error, "pollis.cls", 17, "Class pollis Error: There is no style `nosuch'.")])
 		end

@@ -1,0 +1,181 @@
+% The example document of the PollisTeX vignette, typeset in each style: gallery.jl writes example-NAME.tex with
+% style=NAME for each style PollisTeX.styles() lists, compiles it and keeps example-NAME.pdf, whose first four pages
+% the vignette shows. The values are those of gradient descent on f(x, y) = (x^2 + 10y^2)/2 from (10, 1), computed
+% in Julia (gallery.jl prints them again).
+\documentclass[style=pollis]{pollis}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+
+\title{Gradient descent}
+\subtitle{Cauchy's method of 1847, a step against the gradient, and how the size of that step decides whether it
+  arrives}
+\kicker{Optimisation}
+\author{Antonio Saragga Seabra}
+\date{17 December 2026}
+\license{MIT}
+\credit{An example document of PollisTeX, typeset in each of its styles from the same source.}
+
+\begin{document}
+\maketitle
+
+\begin{factsheet}
+\fact{Method}{Gradient descent: from a point, a step of size $\eta$ against the gradient of the function, again and
+  again, until the gradient is small.}
+\fact{Example}{$f(x, y) = (x^2 + 10y^2)/2$ from $(10, 1)$: a valley ten times steeper across than along.}
+\fact{Values}{Computed in Julia: the number of steps for seven step sizes, the path for $\eta = 0.15$ and the loss
+  along it.}
+\end{factsheet}
+
+\tableofcontents
+
+\part{The method}
+
+\section{A step against the gradient}
+\begin{marginfigure}
+  \includegraphics[width=0.8\linewidth]{cauchy}
+  \caption{Augustin-Louis Cauchy (1789--1857). Lithograph by Z.~Belliard; Wellcome Collection, CC BY 2.0.}
+\end{marginfigure}
+In 1847 Cauchy proposed to solve a system of equations by minimising the sum of their squares, moving each time a
+little in the direction in which that sum falls fastest
+(\nmcite{cauchy1847}{Cauchy, 1847}).\marginnote{Cauchy wrote the method in three pages of the \emph{Comptes
+Rendus}, to compute the orbits of stars.} That direction is the opposite of the gradient, and the step is
+\begin{equation}
+  x_{k+1} = x_k - \eta\, \nabla f(x_k),
+  \label{eq:step}
+\end{equation}
+where $\eta > 0$ is the step size, or learning rate. Near a minimum a smooth function is almost a
+quadratic,\footnote{For $f(x) = \tfrac12 x^\top A x$ the step multiplies $x$ by $I - \eta A$, so the iterates
+converge when $0 < \eta < 2/\lambda_{\max}(A)$, $\lambda_{\max}$ the largest eigenvalue of $A$.} so the quadratic
+shows what the step size does. With noisy gradients the same step is stochastic approximation
+(\nmcite{robbins1951}{Robbins and Monro, 1951}), the method by which neural networks are trained.
+
+\section{One iteration}
+Each iteration computes the gradient, takes the step of equation~(\ref{eq:step}) and stops once the gradient is
+smaller than a tolerance $\varepsilon$ (Figure~\ref{fig:loop}).
+
+\begin{figure}[ht]
+  \begin{tikzpicture}[node distance=5mm, every node/.style={font=\small},
+      box/.style={draw, rounded corners=2pt, inner sep=4pt, align=center},
+      test/.style={draw, diamond, aspect=2, inner sep=1pt, align=center}, >={Stealth[length=5pt]}]
+    \node[box] (x) {$x_k$};
+    \node[box, right=of x] (g) {$g = \nabla f(x_k)$};
+    \node[test, right=of g] (t) {$\lVert g\rVert < \varepsilon$};
+    \node[box, right=of t] (s) {stop};
+    \node[box, below=6mm of g] (u) {$x_{k+1} = x_k - \eta g$};
+    \draw[->] (x) -- (g);
+    \draw[->] (g) -- (t);
+    \draw[->] (t) -- node[above] {yes} (s);
+    \draw[->] (t) |- node[pos=0.25, right] {no} (u);
+    \draw[->] (u) -| (x);
+  \end{tikzpicture}
+  \caption{An iteration of gradient descent: the gradient, the test, the step.}
+  \label{fig:loop}
+\end{figure}
+
+\section{In Julia}
+Algorithm~\ref{alg:descend} is the whole method, a loop of one line, written as
+\nmcite{kochenderfer2019}{Kochenderfer and Wheeler (2019)} write theirs: a function of the gradient and a start.
+
+\begin{algorithm}{Gradient descent, from \texttt{x}, with step size \texttt{eta}, until the norm of the
+gradient is below \texttt{tol}.}
+\label{alg:descend}
+\begin{verbatim}
+using LinearAlgebra
+
+function descend(grad, x; eta = 0.1, tol = 1e-6)
+    while norm(grad(x)) >= tol
+        x = x - eta * grad(x)
+    end
+    return x
+end
+\end{verbatim}
+\end{algorithm}
+
+\part{A narrow valley}
+
+\section{The first steps}
+Take $f(x, y) = (x^2 + 10y^2)/2$, whose gradient is $(x, 10y)$, and start from $(10, 1)$. Each step multiplies $x$ by
+$1 - \eta$ and $y$ by $1 - 10\eta$.
+
+\begin{example}{Two steps of size $\eta = 0.1$.}
+From $(10, 1)$, where $f = 55$, the first step goes to $(9, 0)$, where $f = 40.5$, and the second to $(8.1, 0)$,
+where $f = 32.805$. Across the valley $1 - 10\eta = 0$, so $y$ is at its minimum after one step; along it $x$
+shrinks by a tenth at each step.
+\end{example}
+
+\section{Too small, too large}
+With a larger step the iterates cross the valley and come back (Figure~\ref{fig:path}): for $\eta = 0.15$, $y$ is
+multiplied by $-0.5$ at each step. The number of steps falls as $\eta$ grows to about
+$0.18$,\sidenote{For a quadratic whose Hessian has eigenvalues $\mu \le \lambda \le L$, the best fixed step is
+$2/(L + \mu)$, here $2/11 \approx 0.18$, and the error then falls by $(L - \mu)/(L + \mu) = 9/11$ at each step.}
+then rises again (Table~\ref{tab:steps}), and at $\eta = 0.2$ the iterates never arrive: $y$ is multiplied by $-1$
+and goes back and forth for ever.
+
+\begin{figure}[ht]
+  \begin{tikzpicture}[x=7.5mm, y=7.5mm]
+    \clip (-1.2, -3.7) rectangle (12, 3.9);
+    \foreach \c in {1, 5, 15, 30, 55} {
+      \draw[black!25] (0, 0) ellipse ({sqrt(2*\c)} and {sqrt(2*\c/10)});
+    }
+    \draw[black!40, ->] (-1, 0) -- (11.2, 0) node[right, font=\small] {$x$};
+    \draw[black!40, ->] (0, -3.5) -- (0, 3.5) node[above, font=\small] {$y$};
+    \draw[thick, deepamber] (10, 1) -- (8.5, -0.5) -- (7.225, 0.25) -- (6.1412, -0.125) -- (5.2201, 0.0625)
+      -- (4.4371, -0.0312) -- (3.7715, 0.0156) -- (3.2058, -0.0078) -- (2.7249, 0.0039) -- (2.3162, -0.002)
+      -- (1.9687, 0.001);
+    \foreach \p in {(10, 1), (8.5, -0.5), (7.225, 0.25), (6.1412, -0.125), (5.2201, 0.0625)} {
+      \fill[deepamber] \p circle (1.5pt);
+    }
+    \node[above right, font=\small] at (10, 1) {$(10, 1)$};
+  \end{tikzpicture}
+  \caption{The first ten steps of size $\eta = 0.15$ on the level sets of $f$: across the valley the iterates
+  overshoot, along it they creep.}
+  \label{fig:path}
+\end{figure}
+
+\begin{margintable}
+  \begin{tabular}{@{}lr@{}}
+    \toprule
+    $\eta$ & Steps\\
+    \midrule
+    0.02 & 798\\
+    0.05 & 315\\
+    0.10 & 153\\
+    0.15 & 100\\
+    0.18 & 82\\
+    0.19 & 153\\
+    0.20 & never\\
+    \bottomrule
+  \end{tabular}
+  \caption{Steps from $(10, 1)$ until $\lVert\nabla f\rVert < 10^{-6}$.}\label{tab:steps}
+\end{margintable}
+
+\begin{marginfigure}
+  \begin{tikzpicture}
+    \begin{axis}[width=\linewidth, height=0.8\linewidth, xmin=0, xmax=60, ymin=-7.5, ymax=2.5,
+        xlabel={step $k$}, ylabel={$\log_{10} f$}, tick label style={font=\scriptsize},
+        label style={font=\scriptsize}, axis lines=left, legend style={font=\scriptsize, draw=none,
+        fill=none, at={(1, 1)}, anchor=north east}]
+      \addplot[thick, soft] coordinates {(0,1.74) (5,1.476) (10,1.253) (15,1.031) (20,0.808) (25,0.585) (30,0.362)
+        (35,0.14) (40,-0.083) (45,-0.306) (50,-0.529) (55,-0.751) (60,-0.974)};
+      \addplot[thick, deepamber] coordinates {(0,1.74) (5,0.993) (10,0.287) (15,-0.418) (20,-1.124) (25,-1.83)
+        (30,-2.536) (35,-3.242) (40,-3.948) (45,-4.653) (50,-5.359) (55,-6.065) (60,-6.771)};
+      \legend{$\eta = 0.05$, $\eta = 0.15$}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{The loss along the first 60 steps.}
+\end{marginfigure}
+
+\backmatter
+\section{References}
+{\footnotesize\raggedright\setlength{\parskip}{2pt}\setlength{\parindent}{0pt}
+\nmref{cauchy1847}{Cauchy, A. (1847). Méthode générale pour la résolution des systèmes d'équations simultanées.
+\emph{Comptes Rendus Hebdomadaires des Séances de l'Académie des Sciences}, 25, 536--538.}
+\nmref{kochenderfer2019}{Kochenderfer, M. J. and Wheeler, T. A. (2019). \emph{Algorithms for Optimization}. MIT
+Press.}
+\nmref{robbins1951}{Robbins, H. and Monro, S. (1951). A stochastic approximation method. \emph{The Annals of
+Mathematical Statistics}, 22(3), 400--407. \nmdoi{10.1214/aoms/1177729586}}
+}
+
+\makecredit
+\end{document}

@@ -3,3 +3,7 @@
 [pollis]
 title = "Pollis"
 description = "The look of the Pollis vignettes: Source Sans Pro on one column of A4, headings in navy with amber numbers, key facts and boxes in pale blue, notes as footnotes."
+
+[tufte]
+title = "Tufte"
+description = "The layout of Edward Tufte's books, as in Algorithms for Optimization: a narrow column of text beside a wide margin for sidenotes, captions and small figures; TeX Gyre Pagella, headings in italics, black with one dark red."

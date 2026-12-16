@@ -7,7 +7,9 @@
 % \fact{Label}{Text}), \part (from a new page), \section, \subsection, \subsubsection (a run-in heading),
 % \appendix, \backmatter (unnumbered sections, such as the References), \mainmatter (the text from an odd page),
 % \makecredit (the credit, copyright and licence at the foot of the last page), \sidenote and \marginnote (footnotes,
-% in this style), the boxes pbox and nbox, the valuetable, \menupath and \gt, \fn, \package, \ok and \no.
+% in this style), marginfigure and margintable (figures and tables in the text, in this style), fullwidth (the whole
+% width), the boxes pbox and nbox, algorithm and example (each with its caption), the valuetable, \menupath and \gt,
+% \fn, \package, \ok and \no.
 % Citations, until PollisTeX has citation styles: \nmcite{key}{Text} links to \nmref{key}{Entry}; \nmdoi{doi}.
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{pollisstyle-pollis}[2026/12/16 The Pollis style]
@@ -36,6 +38,7 @@
 \RequirePackage{fancyhdr}
 \RequirePackage{titlesec}
 \RequirePackage{titletoc}
+\RequirePackage{etoolbox}
 \RequirePackage[hidelinks]{hyperref}
 
 % Code keeps Latin Modern Mono, all but its caret, which is flat: the caret of Inconsolata, in Latin Modern Mono's width,
@@ -169,11 +172,27 @@
 \titlecontents{part}[0pt]{\addvspace{12pt}\color{navy}\bfseries}{}{}{\hfill\contentspage}[\addvspace{2pt}]
 \renewcommand*{\l@subsection}{\@dottedtocline{2}{1.5em}{2.8em}}
 
-% ---------------------------------------------------------------- notes in the margin, which this style sets as footnotes
+% ---------------------------------------------------------------- notes in the margin, which this style sets as footnotes,
+% and figures and tables for the margin, which it sets in the text, where they are written, 45 mm wide, their captions
+% beside them
 \newcommand{\sidenote}[1]{\footnote{#1}}
 \newcommand{\marginnote}[1]{\begingroup\renewcommand{\thefootnote}{}\footnotetext{#1}\endgroup}
-\newenvironment{marginfigure}{\begin{figure}[htbp]\centering}{\end{figure}}
-\newenvironment{margintable}{\begin{table}[htbp]\centering}{\end{table}}
+% A figure or a table for the margin is set in the text where it is written, 45 mm wide, its caption beside it
+\newsavebox{\pollis@marginbox}
+\newcommand{\pollis@sidecaption}[2][]{%
+  \refstepcounter{\@captype}%
+  \protected@xdef\pollis@caption{{\protect\color{navy}\protect\bfseries\csname\@captype name\endcsname~\csname the\@captype\endcsname.}\enspace\unexpanded{#2}}%
+  \addcontentsline{\csname ext@\@captype\endcsname}{\@captype}{\protect\numberline{\csname the\@captype\endcsname}{#2}}}
+\newcommand{\pollis@marginbegin}[1]{%
+  \par\medskip\begingroup\def\@captype{#1}\gdef\pollis@caption{}\let\caption\pollis@sidecaption
+  \begin{lrbox}{\pollis@marginbox}\begin{minipage}[t]{45mm}\vspace{0pt}\centering}
+\newcommand{\pollis@marginend}{%
+  \end{minipage}\end{lrbox}%
+  \noindent\usebox{\pollis@marginbox}\hspace{6mm}%
+  \begin{minipage}[t]{\dimexpr\linewidth-51mm\relax}\vspace{0pt}\small\raggedright\color{soft}\pollis@caption\end{minipage}\par
+  \endgroup\medskip}
+\newenvironment{marginfigure}[1][]{\pollis@marginbegin{figure}}{\pollis@marginend}
+\newenvironment{margintable}[1][]{\pollis@marginbegin{table}}{\pollis@marginend}
 
 % ---------------------------------------------------------------- in the text
 \newcommand{\gt}{\,{\color{deepamber}\bfseries ›}\,}
@@ -193,6 +212,28 @@
 \newtcolorbox{nbox}[2][]{enhanced, colback=navy, colframe=navy, boxrule=0pt,
   sharp corners, left=8pt, right=8pt, top=7pt, bottom=7pt, coltext=white,
   fontupper=\small\raggedright, before upper={{\color{amber}\normalsize\bfseries #2}\par\smallskip}, #1}
+
+% An algorithm (its code, in pale blue) and an example (an amber rule on its left), each numbered, its caption above it:
+% \begin{algorithm}{Gradient descent.} ... \end{algorithm}. A document that defines an algorithm or an example of its
+% own keeps it. fullwidth spans the text, which this style sets in one wide column.
+\newenvironment{pollis@algorithm}[1]{%
+  \par\refstepcounter{algorithm}%
+  \begin{tcolorbox}[enhanced, colback=pale, colframe=pale, boxrule=0pt, sharp corners, left=7pt, right=7pt,
+    top=5pt, bottom=5pt, fontupper=\small,
+    before upper={{\color{navy}\bfseries Algorithm \thealgorithm.}\enspace{\color{soft}#1}\par\smallskip}]}
+  {\end{tcolorbox}}
+\newenvironment{pollis@example}[1]{%
+  \par\refstepcounter{example}%
+  \begin{tcolorbox}[enhanced, colback=white, colframe=amber, boxrule=0pt, leftrule=3pt, sharp corners, left=7pt,
+    right=0pt, top=4pt, bottom=4pt, fontupper=\small,
+    before upper={{\color{navy}\bfseries Example \theexample.}\enspace{\color{soft}#1}\par\smallskip}]}
+  {\end{tcolorbox}}
+\AtEndPreamble{%
+  \@ifundefined{algorithm}{\newcounter{algorithm}\let\algorithm\pollis@algorithm\let\endalgorithm\endpollis@algorithm}{}%
+  \@ifundefined{example}{\newcounter{example}\let\example\pollis@example\let\endexample\endpollis@example}{}}
+\newenvironment{fullwidth}{}{}
+% Figures and tables centred, as in every style
+\g@addto@macro\@floatboxreset{\centering}
 
 % Value tables: published beside Julia
 \newenvironment{valuetable}[1]{%
