@@ -12,11 +12,26 @@ using Base.BinaryPlatforms: HostPlatform, triplet
 using Downloads: download
 using ProgressLogging: @withprogress, @logprogress
 using SHA: sha256
+using TOML: parsefile
 import Pkg
 
-export tectonic, compile
+export tectonic, compile, styles
 
 const ARTIFACTS = joinpath(@__DIR__, "..", "Artifacts.toml")
+
+"""The folder of the styles of `\\documentclass{pollis}`, which [`compile`](@ref) always searches."""
+const STYLES = joinpath(dirname(@__DIR__), "styles")
+
+"""
+	styles() -> Vector
+
+The styles a document can choose with `\\documentclass[style=NAME]{pollis}`, each with its `name`, the `title`
+to show for it and a `description` of its look, sorted by name.
+"""
+function styles()
+	table = parsefile(joinpath(STYLES, "styles.toml"))
+	return [(name = name, title = style["title"], description = style["description"]) for (name, style) in sort!(collect(table); by = first)]
+end
 
 """The entry of Artifacts.toml for this machine."""
 function build()
@@ -117,6 +132,9 @@ folder), such as a `.bib` file: Pollis passes the folder of its library of refer
 document can use `\\bibliography{pollis}`. TeX packages the document uses are downloaded the first time; the
 progress, reported through ProgressLogging, shows in the status bar of Pollis or VS Code. The errors and warnings
 come back with the line they point to, for whoever writes the file to fix them.
+
+The styles of PollisTeX are searched last, so `\\documentclass{pollis}` typesets any document in one of them
+(see [`styles`](@ref)); a file of the same name in the document's folder is read instead.
 """
 function compile(file::AbstractString; outdir::AbstractString = dirname(abspath(file)), searchpath = String[])
 	file = abspath(file)
@@ -127,8 +145,8 @@ function compile(file::AbstractString; outdir::AbstractString = dirname(abspath(
 	problems = Problem[]
 	succeeded = @withprogress name = "Compiling $(basename(file))" begin
 		pipe = Pipe()
-		search = [`-Z search-path=$(abspath(dir))` for dir in searchpath]
-		process = run(pipeline(ignorestatus(`$program --keep-logs $(search...) --outdir $outdir $file`); stdout = pipe, stderr = pipe); wait = false)
+		search = collect(Iterators.flatten(("-Z", "search-path=$(abspath(dir))") for dir in [searchpath; STYLES]))
+		process = run(pipeline(ignorestatus(`$program --keep-logs $search --outdir $outdir $file`); stdout = pipe, stderr = pipe); wait = false)
 		close(pipe.in)
 		downloads = 0
 		for line in eachline(pipe)

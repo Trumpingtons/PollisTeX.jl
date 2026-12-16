@@ -33,6 +33,36 @@ The model is $y = \beta_0 + \beta_1 x + \varepsilon$.
 		r = compile(cited; searchpath = [library])
 		@test (r.pdf, r.problems) == (joinpath(dir, "cited.pdf"), PollisTeX.Problem[])
 	end
+	@testset "styles" begin
+		@test [s.name for s in styles()] == ["pollis"]
+		mktempdir() do dir
+			document = raw"""
+				\documentclass[style=pollis, 11pt]{pollis}
+				\title{A report} \subtitle{Its line} \kicker{Topic} \series{Domain Packages} \author{A. Reader} \license{MIT}
+				\begin{document}
+				\maketitle
+				\begin{factsheet}\fact{Data}{Daily.}\fact{Model}{GARCH.}\end{factsheet}
+				\tableofcontents
+				\part{Results}
+				\section{The model}Text.\sidenote{A note.}
+				\begin{pbox}{Key point}Persistent.\end{pbox}
+				\appendix
+				\section{Data}
+				\backmatter
+				\section{References}
+				\makecredit
+				\end{document}
+				"""
+			styled = joinpath(dir, "styled.tex")
+			write(styled, document)
+			r = compile(styled)
+			@test (r.pdf, r.problems) == (joinpath(dir, "styled.pdf"), PollisTeX.Problem[])
+			unknown = joinpath(dir, "unknown.tex")
+			write(unknown, replace(document, "style=pollis, 11pt" => "style=nosuch"))
+			r = compile(unknown)
+			@test (r.pdf, r.problems) == (nothing, [PollisTeX.Problem(:error, "pollis.cls", 17, "Class pollis Error: There is no style `nosuch'.")])
+		end
+	end
 	@testset "warmup" begin
 		@test PollisTeX.warmup() === nothing
 	end

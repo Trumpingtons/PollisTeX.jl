@@ -1,0 +1,5 @@
+# The styles of \documentclass[style=NAME]{pollis}, each a class pollisstyle-NAME.cls in this folder
+
+[pollis]
+title = "Pollis"
+description = "The look of the Pollis vignettes: Source Sans Pro on one column of A4, headings in navy with amber numbers, key facts and boxes in pale blue, notes as footnotes."
