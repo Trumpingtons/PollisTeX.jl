@@ -1,0 +1,66 @@
+% The Tufte style of slides, as its documents look: TeX Gyre Pagella, titles in italics, the step or topic in spaced
+% small capitals above them, a wide margin on the right, black with one dark red, no rules, the frame number alone in
+% the margin. Loaded by \documentclass[style=tufte]{pollisslides}.
+\ProvidesPackage{pollisslides-tufte}[2026/12/16 The Tufte style of slides]
+\usefonttheme{serif}
+\RequirePackage{unicode-math}
+\setmainfont{texgyrepagella}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic,
+  BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic,
+  BoldItalicFont=*-bolditalic, Scale=MatchLowercase]
+\setmonofont{lmmono10-regular.otf}[Scale=MatchLowercase]
+\setmathfont{texgyrepagella-math.otf}
+\linespread{1.08}
+
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{soft}{HTML}{6A6A6A}
+\definecolor{accent}{HTML}{8B2A22}
+\definecolor{shade}{HTML}{F3F3F1}
+\definecolor{agree}{HTML}{3C6E47}
+\definecolor{differ}{HTML}{8B2A22}
+
+\setbeamercolor{normal text}{fg=ink, bg=white}
+\setbeamercolor{structure}{fg=ink}
+\setbeamercolor{alerted text}{fg=accent}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{framesubtitle}{fg=soft}
+\setbeamerfont{frametitle}{size=\Large, shape=\itshape, series=\mdseries}
+\setbeamerfont{framesubtitle}{size=\footnotesize, shape=\upshape}
+\setbeamersize{text margin left=12mm, text margin right=24mm}
+\hypersetup{colorlinks, linkcolor=., urlcolor=accent, citecolor=accent, filecolor=.}
+\newcommand{\pollis@caps}[1]{{\addfontfeature{LetterSpace=6}\scshape\MakeLowercase{#1}}}
+
+\setbeamertemplate{itemize item}{\color{soft}\textbullet}
+\setbeamertemplate{itemize subitem}{\color{soft}\textendash}
+\setbeamertemplate{enumerate item}{\color{ink}\insertenumlabel.}
+\setbeamertemplate{enumerate subitem}{\color{ink}\insertsubenumlabel.}
+
+\setbeamertemplate{frametitle}{%
+  \vspace*{4.5mm}%
+  \pollis@ifsubtitle{{\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}\pollis@caps{\insertframesubtitle}}\par\vspace{1pt}}%
+  {\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle\par}\vspace{2mm}}
+
+% The frame number, alone, at the foot of the margin
+\setbeamertemplate{footline}{%
+  \hbox to \paperwidth{\hfill{\footnotesize\color{soft}\insertframenumber}\hspace{12mm}}\vspace{4mm}}
+
+\setbeamertemplate{title page}{%
+  \vfill
+  \ifx\pollis@kicker\@empty\else{\color{soft}\small\pollis@caps{\pollis@kicker}}\par\vspace{3mm}\fi
+  {\raggedright\fontsize{24}{29}\selectfont\itshape\inserttitle\par}\vspace{4pt}
+  \pollis@ifset{\insertsubtitle}{{\raggedright\color{soft}\large\itshape\insertsubtitle\par}}%
+  \vspace{7mm}
+  \pollis@ifset{\insertauthor}{{\addfontfeature{LetterSpace=6}\scshape\insertauthor\par}}%
+  \pollis@ifset{\insertdate}{{\small\color{soft}\insertdate\par}}%
+  \ifx\pollis@series\@empty\else\vspace{4mm}{\small\color{soft}\itshape\pollis@series}\par\fi
+  \vfill\vfill}
+
+\setbeamertemplate{part page}{%
+  \vfill
+  {\color{soft}\small\pollis@caps{\partname\ \insertromanpartnumber}}\par\vspace{2mm}
+  {\fontsize{26}{31}\selectfont\itshape\insertpart\par}
+  \vfill\vfill}
+
+\tcbset{pollis code/.style={enhanced, colback=shade, colframe=shade, boxrule=0pt, sharp corners, left=5pt, right=5pt,
+  top=3pt, bottom=3pt}}
+\newcommand{\pollis@bibsetup}{\hypersetup{citecolor=accent}}

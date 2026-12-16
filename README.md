@@ -16,16 +16,15 @@ r.pdf                       # the PDF, or nothing if there were errors
 r.problems                  # the errors and warnings, each with its file and line
 ```
 
-`outdir` puts the PDF elsewhere; `searchpath` lists folders of files kept outside the document's folder, such as a
-shared `.bib`.
+`outdir` puts the PDF elsewhere; `searchpath` lists folders of shared files, such as a `.bib`.
 
 ## Styles
 
-`\documentclass[style=NAME]{pollis}` chooses one of the styles `styles()` lists.
-Every style knows the same commands (`\maketitle`, the `factsheet`, `\sidenote`, `marginfigure` and others), so a
-document changes its look by changing its style alone: `pollis`, the look of the Pollis vignettes, `tufte`, after
-Edward Tufte's books, with a wide margin for notes, `classic`, the classic LaTeX textbook, or
-`discreet`, a quiet modern look.
+`\documentclass[style=NAME]{pollis}` chooses one of the styles `styles()` lists. Every style knows the same commands
+(`\maketitle`, `\sidenote`, `marginfigure` and others), so a document changes its look by changing its style alone:
+`pollis`, the look of the Pollis vignettes, `tufte`, after Edward Tufte's books, `classic`, the classic LaTeX textbook,
+or `discreet`, a quiet look. `\documentclass[style=NAME]{pollisslides}` makes beamer slides in the same styles, so a
+deck matches its report.
 
 `citations=NAME` chooses how `\citet`, `\citep` and `\bibliography` look: `econometrica`, `jf`, `jfe`, `aer`, `apa`,
 `chicago`, `ieee` or `pollis`, which `citations()` lists. The vignette shows each.

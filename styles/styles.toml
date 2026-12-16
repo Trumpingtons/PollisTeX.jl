@@ -1,4 +1,5 @@
-# The styles of \documentclass[style=NAME]{pollis}, each a class pollisstyle-NAME.cls in this folder
+# The styles of \documentclass[style=NAME]{pollis}, each a class pollisstyle-NAME.cls in this folder, and of the
+# slides of \documentclass[style=NAME]{pollisslides}, each a beamer theme pollisslides-NAME.sty
 
 [classic]
 title = "Classic"

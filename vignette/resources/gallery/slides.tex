@@ -1,0 +1,55 @@
+% The example slides of the PollisTeX vignette, the example document as a deck, typeset in each style: gallery.jl writes
+% slides-NAME.tex with style=NAME for each style PollisTeX.styles() lists, compiles it and keeps slides-NAME.pdf, whose
+% four frames the vignette shows beside the pages of the document in the same style.
+\documentclass[style=pollis]{pollisslides}
+
+\title{Gradient descent}
+\subtitle{Cauchy's method of 1847, a step against the gradient}
+\kicker{Optimisation}
+\author{Antonio Saragga Seabra}
+\date{17 December 2026}
+
+\begin{document}
+\begin{frame}[plain,c]
+\titlepage
+\end{frame}
+
+\begin{frame}{A step against the gradient}
+\framesubtitle{Step 1}
+In 1847 Cauchy proposed to solve a system of equations by minimising the sum of their squares, moving each time a
+little in the direction in which that sum falls fastest (\nmcite{cauchy1847}{Cauchy, 1847}):
+\[
+  x_{k+1} = x_k - \eta\, \nabla f(x_k),
+\]
+where $\eta > 0$ is the step size.
+\begin{itemize}
+\item Near a minimum a smooth function is almost a quadratic.
+\item With noisy gradients the same step is stochastic approximation (\nmcite{robbins1951}{Robbins and Monro, 1951}).
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{One iteration}
+\framesubtitle{Step 2}
+Each iteration computes the gradient, takes the step and stops once the gradient is smaller than a tolerance.
+\begin{codebox}
+\begin{Verbatim}
+using LinearAlgebra
+
+function descend(grad, x; eta = 0.1, tol = 1e-6)
+    while norm(grad(x)) >= tol
+        x = x - eta * grad(x)
+    end
+    return x
+end
+\end{Verbatim}
+\end{codebox}
+\end{frame}
+
+\begin{frame}{References}
+\scriptsize\raggedright
+\nmref{cauchy1847}{Cauchy, A. (1847). Méthode générale pour la résolution des systèmes d'équations simultanées.
+\emph{Comptes Rendus Hebdomadaires des Séances de l'Académie des Sciences}, 25, 536--538.}
+\nmref{robbins1951}{Robbins, H. and Monro, S. (1951). A stochastic approximation method. \emph{The Annals of
+Mathematical Statistics}, 22(3), 400--407. \nmdoi{10.1214/aoms/1177729586}}
+\end{frame}
+\end{document}

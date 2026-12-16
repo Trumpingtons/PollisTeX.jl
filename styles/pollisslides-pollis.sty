@@ -1,0 +1,70 @@
+% The Pollis style of slides, as its documents look: Source Sans Pro, titles in navy over a short amber rule, the step
+% or topic in amber capitals above them, code in pale blue, a footer with the Pollis logo, the series and the frame
+% number. Loaded by \documentclass[style=pollis]{pollisslides}.
+\ProvidesPackage{pollisslides-pollis}[2026/12/16 The Pollis style of slides]
+\RequirePackage[default,semibold]{sourcesanspro}
+\setmonofont{lmmono10-regular.otf}[Scale=MatchLowercase]
+\RequirePackage[italic]{mathastext}
+
+\definecolor{navy}{HTML}{1C3A5E}
+\definecolor{pblue}{HTML}{3B78B5}
+\definecolor{amber}{HTML}{F2B33D}
+\definecolor{deepamber}{HTML}{D9902A}
+\definecolor{pale}{HTML}{EEF3F9}
+\definecolor{ink}{HTML}{2A2F36}
+\definecolor{soft}{HTML}{5E6773}
+\definecolor{accent}{HTML}{3B78B5}
+\definecolor{shade}{HTML}{EEF3F9}
+
+\setbeamercolor{normal text}{fg=ink, bg=white}
+\setbeamercolor{structure}{fg=navy}
+\setbeamercolor{alerted text}{fg=deepamber}
+\setbeamercolor{frametitle}{fg=navy}
+\setbeamercolor{framesubtitle}{fg=deepamber}
+\setbeamerfont{frametitle}{size=\Large, series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\scriptsize, series=\bfseries}
+\setbeamersize{text margin left=10mm, text margin right=10mm}
+\hypersetup{colorlinks, linkcolor=., urlcolor=pblue, citecolor=pblue, filecolor=.}
+
+\setbeamertemplate{itemize item}{\color{deepamber}\raisebox{.1ex}{\small\textbullet}}
+\setbeamertemplate{itemize subitem}{\color{deepamber}\textendash}
+\setbeamertemplate{enumerate item}{\color{deepamber}\bfseries\insertenumlabel.}
+\setbeamertemplate{enumerate subitem}{\color{deepamber}\insertsubenumlabel.}
+
+\setbeamertemplate{frametitle}{%
+  \vspace*{5mm}%
+  \pollis@ifsubtitle{{\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}\MakeUppercase{\insertframesubtitle}}\par\vspace{1.5pt}}%
+  {\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle\par}\vspace{2pt}%
+  {\color{amber}\rule{14mm}{1.2pt}}\par\vspace{1mm}}
+
+% The footer: the logo, Pollis and the series (the topic outside a series), the frame number on the right
+\setbeamertemplate{footline}{%
+  \hbox to \paperwidth{\hspace{10mm}{\tiny\color{soft}%
+    \ifx\pollis@series\@empty\pollis@kicker\else
+      \raisebox{-.6mm}{\pollislogo{2.6mm}}\enspace\textbf{Pollis}\enspace\pollis@series
+      \ifx\pollis@kicker\@empty\else\enspace\textperiodcentered\enspace\pollis@kicker\fi\fi}%
+    \hfill{\tiny\color{soft}\insertframenumber}\hspace{10mm}}\vspace{3.5mm}}
+
+\setbeamertemplate{title page}{%
+  \vfill
+  \ifx\pollis@series\@empty\else
+    \pollislogo{9mm}\enspace{\color{navy}\Large\bfseries Pollis}\enspace{\color{soft}\pollis@series}\par\vspace{7mm}%
+  \fi
+  \ifx\pollis@kicker\@empty\else{\color{deepamber}\footnotesize\bfseries\MakeUppercase{\pollis@kicker}}\par\vspace{2mm}\fi
+  {\raggedright\color{navy}\fontsize{24}{29}\selectfont\bfseries\inserttitle\par}\vspace{3pt}
+  \pollis@ifset{\insertsubtitle}{{\raggedright\color{soft}\large\insertsubtitle\par}}%
+  \vspace{4mm}{\color{amber}\rule{22mm}{1.5pt}}\par\vspace{4mm}
+  \pollis@ifset{\insertauthor}{{\small\insertauthor\par}}%
+  \pollis@ifset{\insertdate}{{\small\color{soft}\insertdate\par}}%
+  \vfill\vfill}
+
+\setbeamertemplate{part page}{%
+  \vfill
+  {\color{deepamber}\footnotesize\bfseries\MakeUppercase{\partname}\enspace\insertromanpartnumber}\par\vspace{2mm}
+  {\color{navy}\fontsize{26}{31}\selectfont\bfseries\insertpart\par}\vspace{4mm}
+  {\color{amber}\rule{22mm}{1.5pt}}\par
+  \vfill\vfill}
+
+\tcbset{pollis code/.style={enhanced, colback=pale, colframe=pale, boxrule=0pt, sharp corners, left=5pt, right=5pt,
+  top=3pt, bottom=3pt}}
+\newcommand{\pollis@bibsetup}{\hypersetup{citecolor=pblue}}

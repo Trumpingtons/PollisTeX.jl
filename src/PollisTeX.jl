@@ -25,8 +25,9 @@ const STYLES = joinpath(dirname(@__DIR__), "styles")
 """
 	styles() -> Vector
 
-The styles a document can choose with `\\documentclass[style=NAME]{pollis}`, each with its `name`, the `title`
-to show for it and a `description` of its look, sorted by name.
+The styles a document can choose with `\\documentclass[style=NAME]{pollis}`, and slides with
+`\\documentclass[style=NAME]{pollisslides}`, each with its `name`, the `title` to show for it and a `description` of
+its look, sorted by name.
 """
 styles() = listed("styles.toml")
 

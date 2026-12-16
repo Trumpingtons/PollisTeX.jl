@@ -1,6 +1,6 @@
 % Pollis Domain Packages: PollisTeX.jl
 % Compile from this folder with: julia -e 'using PollisTeX; display(compile("PollisTeX.tex"))'
-% The gallery's pages are those of resources/gallery/example-NAME.pdf, which resources/gallery/gallery.jl typesets;
+% The gallery's pages are those of resources/gallery/example-NAME.pdf and slides-NAME.pdf, which resources/gallery/gallery.jl typesets;
 % the references in each citation style are resources/citations/citations.tex, which resources/citations/citations.jl writes.
 \documentclass{pollis}
 
@@ -36,13 +36,13 @@
   by name: the vignettes, reports and books of Pollis, and any document of the user's.}
 \fact{Styles}{Pollis, the look of the Pollis vignettes; Tufte, the layout of Edward Tufte's books, with a wide margin
   for notes, captions and small figures; Classic, the look of the classic LaTeX textbook, in Latin Modern; Discreet, a quiet modern look in Libertinus, with
-  greys and one muted blue.}
+  greys and one muted blue. Beamer slides in the same four styles, so that a deck matches its report.}
 \fact{Citations}{Econometrica, The Journal of Finance, Journal of Financial Economics, American Economic Review, APA
   (7th edition), Chicago (author-date), IEEE and the Pollis vignettes' own, each chosen by name.}
 \fact{Package}{\package{PollisTeX}{https://github.com/Trumpingtons/PollisTeX.jl}, MIT. It runs Tectonic
   (\nmcite{tectonic2026}{Tectonic Project, 2026}), downloaded the first time it is needed.}
-\fact{Checked}{The same document compiled in every style, and a document with references in every citation style,
-  with no error or warning; an unknown style or citation style refused with an error that names it; Spinther's
+\fact{Checked}{The same document and the same slides compiled in every style, and a document with references in
+  every citation style, with no error or warning; an unknown style or citation style refused with an error that names it; Spinther's
   vignette, written for the Pollis style, the same page for page as before.}
 \end{factsheet}
 
@@ -59,8 +59,9 @@ fonts of the computer, and it runs TeX, BibTeX and makeindex as many times as th
 
 Pollis typesets its documents with it: the vignettes of \menupath{Help\gt Documentation\gt Package Vignettes},
 compiled from their LaTeX sources the first time they are opened; the reports and slides of the \menupath{Export}
-menu of a notebook (\menupath{LaTeX Report...} and \menupath{Beamer Slides...}); and any \fn{.tex} file, with the
-\menupath{Compile LaTeX} button of its editor.
+menu of a notebook (\menupath{LaTeX Report...} and \menupath{Beamer Slides...}); the slides of a panel whose steps
+are numbered, with its \menupath{Open as Slides} link; and any \fn{.tex} file, with the \menupath{Compile LaTeX}
+button of its editor.
 
 \section{Compiling a document}
 \begin{verbatim}
@@ -218,6 +219,58 @@ type or a number. The four entries above are in \fn{resources/citations/cited.bi
 beside it typesets them in each citation style and writes what is shown here, \fn{citations.tex}, from the
 \fn{.bbl} file BibTeX wrote.
 
+\part{Slides}
+
+\section{Choosing the style of slides}
+Slides have a class of their own, which sets beamer slides (\nmcite{tantau2022}{Tantau, Wright and Miletić, 2022}),
+16:9, in the same styles as documents, so that a deck matches its report:
+\begin{verbatim}
+\documentclass[style=discreet, citations=apa]{pollisslides}
+\end{verbatim}
+Each style of slides is a beamer theme, \fn{pollisslides-NAME.sty}, in the \fn{styles} folder beside the classes of
+the documents; \fn{PollisTeX.styles()} lists both, since they go by the same names. Each theme sets the type, the
+colours, the frame title, the foot of the frame, the title frame and the frame of a part as the style of the same name
+sets the title, the headings and the foot of a page: Source Sans Pro, navy and amber in the Pollis style; TeX Gyre
+Pagella, titles in italics and a wide margin on the right in the Tufte style; Latin Modern, bold titles over a thin
+rule and the frame number at the foot of the centre in the classic style; Libertinus, titles in Source Sans Pro Light
+and no rules in the discreet style. \fn{citations=NAME} chooses the citation style, as for documents; the list of
+references goes in a frame of its own, with no heading, as \fn{\textbackslash bibliography\{file\}} writes it. Other
+options go to beamer, such as \fn{10pt}. A style that does not exist stops the slides with an error that names it.
+
+\section{The commands of the slides}
+The frames are beamer's, \fn{\textbackslash begin\{frame\}\{Title\}}, with these additions, the same in every style:
+\begin{itemize}
+\item \fn{\textbackslash kicker}, \fn{\textbackslash series}, \fn{\textbackslash license}, \fn{\textbackslash credit} and
+  \fn{\textbackslash contact}, as in documents: the topic above the title of the title frame, and, in the Pollis style,
+  the Pollis logo and the series at its head and at the foot of every frame.
+\item \fn{\textbackslash framesubtitle\{Step 3\}} is set above the frame's title, as the topic is above the title of a
+  document: in amber capitals in the Pollis style, in small capitals in the others.
+\item \fn{\textbackslash partframe\{Name\}} opens a part of the deck with a frame of its own.
+\item The \fn{codebox} holds code, a \fn{Verbatim} of fancyvrb in a fragile frame, on the pale ground of the style's
+  algorithms, or between rules in the classic style.
+\item A frame that may break over several frames, \fn{[allowframebreaks]}, writes ``continued'' beside its title from
+  the second frame on.
+\item \fn{\textbackslash menupath}, \fn{\textbackslash gt}, \fn{\textbackslash fn}, \fn{\textbackslash package},
+  \fn{\textbackslash ok}, \fn{\textbackslash no}, \fn{\textbackslash nmcite}, \fn{\textbackslash nmref} and
+  \fn{\textbackslash nmdoi}, as in documents.
+\end{itemize}
+
+\clearpage
+\section{The slides side by side}
+Figure~\ref{fig:slides} shows the example document of the gallery made into four frames, in each style: the title
+frame, a step with an equation, citations and a list, a step with its code, and the references.
+\fn{resources/gallery/slides.tex} is written for the Pollis style; \fn{gallery.jl} typesets it in each style, as it
+does the example document.
+
+\begin{figure}[ht]
+  \fourpages{resources/gallery/slides-pollis.pdf}\par\vspace{2mm}
+  \fourpages{resources/gallery/slides-tufte.pdf}\par\vspace{2mm}
+  \fourpages{resources/gallery/slides-classic.pdf}\par\vspace{2mm}
+  \fourpages{resources/gallery/slides-discreet.pdf}
+  \caption{The same four frames in each style, from the top: Pollis, Tufte, Classic and Discreet.}
+  \label{fig:slides}
+\end{figure}
+
 \backmatter
 \section{References}
 {\footnotesize\raggedright\setlength{\parskip}{1pt}
@@ -231,6 +284,8 @@ Press.}
 Making}. MIT Press.}
 \nmref{takeda2022}{Takeda, S. (2022). \emph{econ.bst: BibTeX style file for papers in economics}, version 3.1.1.
 LaTeX Project Public License 1.3c. \url{https://github.com/ShiroTakeda/econ-bst}}
+\nmref{tantau2022}{Tantau, T., Wright, J. and Miletić, V. (2022). \emph{The beamer class: User Guide for version 3.66}.
+Comprehensive \TeX\ Archive Network. \url{https://ctan.org/pkg/beamer}}
 \nmref{tectonic2026}{Tectonic Project (2026). \emph{Tectonic: a modernized, complete, self-contained TeX/LaTeX engine}, version 0.17.0.
 Software, MIT licence. \url{https://tectonic-typesetting.github.io}}
 \nmref{tufte1983}{Tufte, E. R. (1983). \emph{The Visual Display of Quantitative Information}. Graphics Press.}

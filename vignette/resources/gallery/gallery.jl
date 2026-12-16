@@ -1,5 +1,5 @@
-# Typesets the example document in each style of PollisTeX, for the gallery of the vignette: example-NAME.pdf for each
-# style. Run from this folder: julia --project=PATH/TO/PollisTeX.jl gallery.jl
+# Typesets the example document and the example slides in each style of PollisTeX, for the gallery of the vignette:
+# example-NAME.pdf and slides-NAME.pdf for each style. Run from this folder: julia --project=PATH/TO/PollisTeX.jl gallery.jl
 using PollisTeX
 
 # The values of the example: gradient descent on f(x, y) = (x^2 + 10y^2)/2 from (10, 1)
@@ -28,15 +28,18 @@ for eta in (0.05, 0.15)
 end
 println("Two steps of 0.1: ", path(0.1, 2), " ", f.(path(0.1, 2)))
 
-source = read("example.tex", String)
-for style in styles()
-	file = "example-$(style.name).tex"
-	write(file, replace(source, "\\documentclass[style=pollis]{pollis}" => "\\documentclass[style=$(style.name)]{pollis}"))
-	result = compile(file)
-	result.pdf === nothing && error("$file did not compile:\n$(join(result.problems, '\n'))")
-	foreach(println, result.problems)
-	for ext in (".tex", ".log")
-		rm(splitext(file)[1] * ext; force = true)
+# The example document and the example slides, in each style
+for (example, class) in (("example", "pollis"), ("slides", "pollisslides"))
+	source = read("$example.tex", String)
+	for style in styles()
+		file = "$example-$(style.name).tex"
+		write(file, replace(source, "\\documentclass[style=pollis]{$class}" => "\\documentclass[style=$(style.name)]{$class}"))
+		result = compile(file)
+		result.pdf === nothing && error("$file did not compile:\n$(join(result.problems, '\n'))")
+		foreach(println, result.problems)
+		for ext in (".tex", ".log", ".vrb", ".nav", ".snm", ".toc", ".out")
+			rm(splitext(file)[1] * ext; force = true)
+		end
+		println(style.name, ": ", result.pdf)
 	end
-	println(style.name, ": ", result.pdf)
 end

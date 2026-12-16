@@ -1,0 +1,65 @@
+% The Classic style of slides, as its documents look: Latin Modern, the Computer Modern of TeX, titles in bold over a
+% thin rule across the frame, the step or topic in small capitals above them, code between rules, the frame number at
+% the foot of the centre; black, with links in dark blue. Loaded by \documentclass[style=classic]{pollisslides}.
+\ProvidesPackage{pollisslides-classic}[2026/12/16 The Classic style of slides]
+\usefonttheme{serif}
+\RequirePackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+
+\definecolor{ink}{HTML}{000000}
+\definecolor{soft}{HTML}{555555}
+\definecolor{accent}{HTML}{1F3F7A}
+\definecolor{shade}{HTML}{EFEFEF}
+\definecolor{agree}{HTML}{2E6B3F}
+\definecolor{differ}{HTML}{9A2B2B}
+
+\setbeamercolor{normal text}{fg=ink, bg=white}
+\setbeamercolor{structure}{fg=ink}
+\setbeamercolor{alerted text}{fg=accent}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{framesubtitle}{fg=soft}
+\setbeamerfont{frametitle}{size=\Large, series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\footnotesize, shape=\scshape}
+\setbeamersize{text margin left=12mm, text margin right=12mm}
+\hypersetup{colorlinks, linkcolor=., urlcolor=accent, citecolor=accent, filecolor=.}
+
+\setbeamertemplate{itemize item}{\textbullet}
+\setbeamertemplate{itemize subitem}{\textendash}
+\setbeamertemplate{enumerate item}{\insertenumlabel.}
+\setbeamertemplate{enumerate subitem}{(\insertsubenumlabel)}
+
+\setbeamertemplate{frametitle}{%
+  \vspace*{5mm}%
+  \pollis@ifsubtitle{{\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}\insertframesubtitle}\par\vspace{1pt}}%
+  {\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle\par}\vspace{1.5mm}%
+  \rule{\linewidth}{0.4pt}\par\vspace{1mm}}
+
+% The frame number at the foot of the centre
+\setbeamertemplate{footline}{%
+  \hbox to \paperwidth{\hfill{\footnotesize\insertframenumber}\hfill}\vspace{4mm}}
+
+\setbeamertemplate{title page}{%
+  \vfill
+  \begin{center}
+  \ifx\pollis@kicker\@empty\else{\small\scshape\pollis@kicker}\par\vspace{3mm}\fi
+  {\fontsize{22}{27}\selectfont\bfseries\inserttitle\par}\vspace{3pt}
+  \pollis@ifset{\insertsubtitle}{{\large\insertsubtitle\par}}%
+  \vspace{7mm}
+  \pollis@ifset{\insertauthor}{{\insertauthor\par}}\vspace{2pt}
+  \pollis@ifset{\insertdate}{{\small\insertdate\par}}%
+  \ifx\pollis@series\@empty\else\vspace{4mm}{\small\itshape\pollis@series}\par\fi
+  \end{center}
+  \vfill\vfill}
+
+\setbeamertemplate{part page}{%
+  \vfill
+  \begin{center}
+  {\large\bfseries\partname\ \insertromanpartnumber}\par\vspace{3mm}
+  {\fontsize{22}{27}\selectfont\bfseries\insertpart\par}
+  \end{center}
+  \vfill\vfill}
+
+% Code between rules, as the algorithms of a classic document
+\tcbset{pollis code/.style={enhanced, colback=white, colframe=ink, boxrule=0pt, toprule=0.6pt, bottomrule=0.6pt,
+  sharp corners, left=2pt, right=2pt, top=3pt, bottom=3pt}}
+\newcommand{\pollis@bibsetup}{\hypersetup{citecolor=accent}}

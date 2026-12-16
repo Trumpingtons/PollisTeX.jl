@@ -1,0 +1,68 @@
+% The Discreet style of slides, as its documents look: Libertinus for text and mathematics, titles in Source Sans Pro
+% Light, the step or topic in spaced capitals of one muted blue above them, no rules and no frames, code on a pale grey,
+% the frame number small and grey at the foot. Loaded by \documentclass[style=discreet]{pollisslides}.
+\ProvidesPackage{pollisslides-discreet}[2026/12/16 The Discreet style of slides]
+\usefonttheme{serif}
+\RequirePackage{unicode-math}
+\setmainfont{LibertinusSerif}[Extension=.otf, UprightFont=*-Regular, BoldFont=*-Semibold, ItalicFont=*-Italic,
+  BoldItalicFont=*-SemiboldItalic]
+\setsansfont{SourceSansPro}[Extension=.otf, UprightFont=*-Regular, BoldFont=*-Semibold, ItalicFont=*-RegularIt,
+  BoldItalicFont=*-SemiboldIt, Scale=MatchLowercase]
+\newfontfamily\pollis@light{SourceSansPro}[Extension=.otf, UprightFont=*-Light, ItalicFont=*-LightIt,
+  BoldFont=*-Regular, Scale=MatchLowercase]
+\setmonofont{lmmono10-regular.otf}[Scale=MatchLowercase]
+\setmathfont{LibertinusMath-Regular.otf}
+\linespread{1.08}
+
+\definecolor{ink}{HTML}{2B2B2B}
+\definecolor{soft}{HTML}{7A7A7A}
+\definecolor{accent}{HTML}{4F6E8C}
+\definecolor{shade}{HTML}{F3F4F6}
+\definecolor{agree}{HTML}{4E7D5B}
+\definecolor{differ}{HTML}{A24A43}
+
+\setbeamercolor{normal text}{fg=ink, bg=white}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=accent}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{framesubtitle}{fg=accent}
+\setbeamerfont{frametitle}{size=\LARGE, family=\pollis@light}
+\setbeamerfont{framesubtitle}{size=\scriptsize, family=\sffamily}
+\setbeamersize{text margin left=14mm, text margin right=14mm}
+\hypersetup{colorlinks, linkcolor=., urlcolor=accent, citecolor=accent, filecolor=.}
+\newcommand{\pollis@label}[1]{{\sffamily\addfontfeature{LetterSpace=8}\MakeUppercase{#1}}}
+
+\setbeamertemplate{itemize item}{\color{accent}\raisebox{.15ex}{\scriptsize\textbullet}}
+\setbeamertemplate{itemize subitem}{\color{accent}\textendash}
+\setbeamertemplate{enumerate item}{\color{accent}\sffamily\insertenumlabel}
+\setbeamertemplate{enumerate subitem}{\color{accent}\sffamily\insertsubenumlabel}
+
+\setbeamertemplate{frametitle}{%
+  \vspace*{4mm}%
+  \pollis@ifsubtitle{{\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}\pollis@label{\insertframesubtitle}}\par\vspace{2pt}}%
+  {\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle\par}\vspace{2.5mm}}
+
+% The frame number, small and grey, at the foot of the centre
+\setbeamertemplate{footline}{%
+  \hbox to \paperwidth{\hfill{\scriptsize\sffamily\color{soft}\insertframenumber}\hfill}\vspace{4mm}}
+
+\setbeamertemplate{title page}{%
+  \vfill
+  \ifx\pollis@kicker\@empty\else{\color{accent}\scriptsize\pollis@label{\pollis@kicker}}\par\vspace{3mm}\fi
+  {\raggedright\pollis@light\fontsize{26}{31}\selectfont\inserttitle\par}\vspace{3mm}
+  \pollis@ifset{\insertsubtitle}{{\raggedright\color{soft}\large\insertsubtitle\par}}%
+  \vspace{8mm}
+  \pollis@ifset{\insertauthor}{{\small\insertauthor\par}}%
+  \pollis@ifset{\insertdate}{{\small\color{soft}\insertdate\par}}%
+  \ifx\pollis@series\@empty\else\vspace{4mm}{\color{soft}\scriptsize\pollis@label{Pollis\enspace\pollis@series}}\par\fi
+  \vfill\vfill}
+
+\setbeamertemplate{part page}{%
+  \vfill
+  {\color{accent}\scriptsize\pollis@label{\partname\enspace\insertromanpartnumber}}\par\vspace{3mm}
+  {\pollis@light\fontsize{26}{31}\selectfont\insertpart\par}
+  \vfill\vfill}
+
+\tcbset{pollis code/.style={enhanced, colback=shade, colframe=shade, boxrule=0pt, sharp corners, left=6pt, right=6pt,
+  top=4pt, bottom=4pt}}
+\newcommand{\pollis@bibsetup}{\hypersetup{citecolor=accent}}

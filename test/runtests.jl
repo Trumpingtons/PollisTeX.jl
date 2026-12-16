@@ -108,6 +108,47 @@ The model is $y = \beta_0 + \beta_1 x + \varepsilon$.
 			@test (r.pdf, r.problems) == (nothing, [PollisTeX.Problem(:error, "pollis.cls", 29, "Class pollis Error: There is no citation style `nosuch'.")])
 		end
 	end
+	@testset "slides" begin
+		mktempdir() do dir
+			write(joinpath(dir, "cited.bib"), raw"""
+				@book{DH1997, author = {Davison, Anthony C. and Hinkley, David V.}, title = {Bootstrap Methods and their Application},
+				  publisher = {Cambridge University Press}, year = {1997}}
+				""")
+			deck = raw"""
+				\documentclass[style=STYLE, citations=jf]{pollisslides}
+				\title{A deck} \subtitle{Its line} \kicker{Topic} \series{Domain Packages} \author{A. Reader} \date{1 May 2026}
+				\begin{document}
+				\begin{frame}[plain,c]\titlepage\end{frame}
+				\partframe{Results}
+				\begin{frame}[fragile]{The model}
+				\framesubtitle{Step 1}
+				Text with $x^2$, \citet{DH1997} and \menupath{Model\gt GARCH}.
+				\begin{codebox}
+				\begin{Verbatim}
+				x = x - eta * grad(x)^2
+				\end{Verbatim}
+				\end{codebox}
+				\end{frame}
+				\begin{frame}[allowframebreaks]{A long list}
+				\begin{itemize}\item One\item Two\end{itemize}
+				\end{frame}
+				\begin{frame}[allowframebreaks]{References}
+				\bibliography{cited}
+				\end{frame}
+				\end{document}
+				"""
+			for style in styles()
+				slides = joinpath(dir, "slides-$(style.name).tex")
+				write(slides, replace(deck, "STYLE" => style.name))
+				r = compile(slides)
+				@test (style.name, r.pdf, r.problems) == (style.name, joinpath(dir, "slides-$(style.name).pdf"), PollisTeX.Problem[])
+			end
+			unknown = joinpath(dir, "unknown.tex")
+			write(unknown, replace(deck, "style=STYLE" => "style=nosuch"))
+			r = compile(unknown)
+			@test (r.pdf, r.problems) == (nothing, [PollisTeX.Problem(:error, "pollisslides.cls", 120, "Class pollisslides Error: There is no style `nosuch'.")])
+		end
+	end
 	@testset "warmup" begin
 		@test PollisTeX.warmup() === nothing
 	end
