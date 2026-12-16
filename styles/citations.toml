@@ -1,0 +1,34 @@
+# The citation styles of \documentclass[citations=NAME]{pollis}: each the BibTeX style pollisbib-NAME.bst and the
+# natbib settings pollisbib-NAME.tex in this folder, written by gen/citations.jl
+
+[pollis]
+title = "Pollis"
+description = "The references of the Pollis vignettes: Rumelhart, D. E., Hinton, G. E. and Williams, R. J. (1986). Title. Journal, 323(6088), 533-536. doi:... Cited as (Rumelhart, Hinton and Williams, 1986), First et al. from four authors."
+
+[econometrica]
+title = "Econometrica"
+description = "Fama, E. F., and K. R. French (1993): \"Title,\" Journal, 33, 3-56, the names in small capitals. Cited as Fama and French (1993)."
+
+[jf]
+title = "The Journal of Finance"
+description = "Fama, Eugene F., and Kenneth R. French, 1993, Title in sentence case, Journal 33, 3-56. Cited as Fama and French (1993), First et al. from three authors."
+
+[jfe]
+title = "Journal of Financial Economics"
+description = "Fama, E.F., French, K.R., 1993. Title in sentence case. Journal 33, 3-56. Cited as Fama and French (1993), First et al. from three authors."
+
+[aer]
+title = "American Economic Review"
+description = "Fama, Eugene F., and Kenneth R. French. 1993. \"Title.\" Journal 33 (1): 3-56. Cited as Fama and French (1993)."
+
+[apa]
+title = "APA, 7th edition"
+description = "Fama, E. F., & French, K. R. (1993). Title in sentence case. Journal, 33(1), 3-56. https://doi.org/... Cited as Fama and French (1993), First et al. from three authors."
+
+[chicago]
+title = "Chicago, author-date"
+description = "Fama, Eugene F., and Kenneth R. French. 1993. \"Title.\" Journal 33 (1): 3-56. https://doi.org/... Cited as (Fama and French 1993), with no comma."
+
+[ieee]
+title = "IEEE, numbered"
+description = "[1] E. F. Fama and K. R. French, \"Title,\" Journal, vol. 33, no. 1, pp. 3-56, 1993. Numbered in the order cited: [1]."

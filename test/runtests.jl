@@ -72,7 +72,40 @@ The model is $y = \beta_0 + \beta_1 x + \varepsilon$.
 			unknown = joinpath(dir, "unknown.tex")
 			write(unknown, replace(document, "style=STYLE, 11pt" => "style=nosuch"))
 			r = compile(unknown)
-			@test (r.pdf, r.problems) == (nothing, [PollisTeX.Problem(:error, "pollis.cls", 17, "Class pollis Error: There is no style `nosuch'.")])
+			@test (r.pdf, r.problems) == (nothing, [PollisTeX.Problem(:error, "pollis.cls", 20, "Class pollis Error: There is no style `nosuch'.")])
+		end
+	end
+	@testset "citations" begin
+		@test [c.name for c in citations()] == ["aer", "apa", "chicago", "econometrica", "ieee", "jf", "jfe", "pollis"]
+		mktempdir() do dir
+			write(joinpath(dir, "cited.bib"), raw"""
+				@article{FF1993, author = {Fama, Eugene F. and French, Kenneth R.}, title = {Common Risk Factors in the Returns on Stocks and Bonds},
+				  journal = {Journal of Financial Economics}, volume = {33}, number = {1}, pages = {3-56}, year = {1993}, doi = {10.1016/0304-405X(93)90023-5}}
+				@book{DH1997, author = {Davison, Anthony C. and Hinkley, David V.}, title = {Bootstrap Methods and their Application},
+				  publisher = {Cambridge University Press}, year = {1997}}
+				@incollection{BD1995, author = {Buckheit, Jonathan B. and Donoho, David L.}, editor = {Antoniadis, Anestis and Oppenheim, Georges},
+				  title = {WaveLab and Reproducible Research}, booktitle = {Wavelets and Statistics}, publisher = {Springer}, address = {New York},
+				  pages = {55-81}, year = {1995}}
+				@techreport{AGK2019, author = {Arnoud, Antoine and Guvenen, Fatih and Kleineberg, Tatjana}, title = {Benchmarking Global Optimizers},
+				  institution = {NBER Working Paper 26340}, address = {Cambridge, MA}, year = {2019}}
+				""")
+			document = raw"""
+				\documentclass[style=STYLE, citations=CITATIONS]{pollis}
+				\begin{document}
+				\citet{FF1993} and \citep{DH1997, BD1995}; \citep[p.~5]{AGK2019}.
+				\bibliography{cited}
+				\end{document}
+				"""
+			for (style, citation) in [[("pollis", c.name) for c in citations()]; ("tufte", "econometrica")]
+				cited = joinpath(dir, "cited-$style-$citation.tex")
+				write(cited, replace(document, "STYLE" => style, "CITATIONS" => citation))
+				r = compile(cited)
+				@test (style, citation, r.pdf, r.problems) == (style, citation, joinpath(dir, "cited-$style-$citation.pdf"), PollisTeX.Problem[])
+			end
+			unknown = joinpath(dir, "unknown.tex")
+			write(unknown, replace(document, "STYLE" => "pollis", "CITATIONS" => "nosuch"))
+			r = compile(unknown)
+			@test (r.pdf, r.problems) == (nothing, [PollisTeX.Problem(:error, "pollis.cls", 29, "Class pollis Error: There is no citation style `nosuch'.")])
 		end
 	end
 	@testset "warmup" begin

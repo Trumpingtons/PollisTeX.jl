@@ -15,7 +15,7 @@ using SHA: sha256
 using TOML: parsefile
 import Pkg
 
-export tectonic, compile, styles
+export tectonic, compile, styles, citations
 
 const ARTIFACTS = joinpath(@__DIR__, "..", "Artifacts.toml")
 
@@ -28,9 +28,21 @@ const STYLES = joinpath(dirname(@__DIR__), "styles")
 The styles a document can choose with `\\documentclass[style=NAME]{pollis}`, each with its `name`, the `title`
 to show for it and a `description` of its look, sorted by name.
 """
-function styles()
-	table = parsefile(joinpath(STYLES, "styles.toml"))
-	return [(name = name, title = style["title"], description = style["description"]) for (name, style) in sort!(collect(table); by = first)]
+styles() = listed("styles.toml")
+
+"""
+	citations() -> Vector
+
+The citation styles a document can choose with `\\documentclass[citations=NAME]{pollis}`, each with its `name`, the
+`title` to show for it and a `description` of how its references and citations look, sorted by name. A document
+cites with natbib's `\\citet` and `\\citep` and lists its references with `\\bibliography{FILE}`.
+"""
+citations() = listed("citations.toml")
+
+"""The entries of a TOML file of the styles folder, sorted by name."""
+function listed(file)
+	table = parsefile(joinpath(STYLES, file))
+	return [(name = name, title = entry["title"], description = entry["description"]) for (name, entry) in sort!(collect(table); by = first)]
 end
 
 """The entry of Artifacts.toml for this machine."""

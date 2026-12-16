@@ -231,6 +231,11 @@
 \newcommand{\menupath}[1]{{\itshape #1}}
 \newcommand{\fn}[1]{\texttt{#1}}
 \newcommand{\package}[2]{\href{#2}{\fn{#1.jl}}}
+% The list of references, as \bibliography{file} sets it in the citation style chosen: small, ragged, its entries
+% hanging; citations in the text in dark red
+\newcommand{\pollis@bibsetup}{%
+  \renewcommand{\bibfont}{\footnotesize\raggedright}\setlength{\bibsep}{2pt}\setlength{\bibhang}{1.5em}%
+  \hypersetup{colorlinks, linkcolor=., urlcolor=., citecolor=accent, filecolor=.}}
 \newcommand{\nmcite}[2]{\hyperlink{ref:#1}{\color{accent}#2}}
 \newcommand{\nmref}[2]{\raisebox{1.1em}[0pt][0pt]{\hypertarget{ref:#1}{}}#2\par}
 \newcommand{\nmdoi}[1]{\href{https://doi.org/#1}{\color{accent}doi:#1}}

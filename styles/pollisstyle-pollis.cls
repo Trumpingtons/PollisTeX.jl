@@ -200,7 +200,12 @@
 \newcommand{\fn}[1]{\texttt{\small #1}}
 % A Julia package: its name and a link
 \newcommand{\package}[2]{\href{#2}{\fn{#1.jl}}}
-% Citations: \nmcite{key}{Breiman (2001)} links to the entry \nmref{key}{...} in the References
+% The list of references, as \bibliography{file} sets it in the citation style chosen: small, ragged, its entries
+% hanging; citations in the text in blue, as are the links of the entries
+\newcommand{\pollis@bibsetup}{%
+  \renewcommand{\bibfont}{\footnotesize\raggedright}\setlength{\bibsep}{1pt}\setlength{\bibhang}{1.5em}%
+  \hypersetup{colorlinks, linkcolor=., urlcolor=., citecolor=pblue, filecolor=.}}
+% Citations written by hand: \nmcite{key}{Breiman (2001)} links to the entry \nmref{key}{...} in the References
 \newcommand{\nmcite}[2]{\hyperlink{ref:#1}{\color{pblue}#2}}
 \newcommand{\nmref}[2]{\raisebox{1.1em}[0pt][0pt]{\hypertarget{ref:#1}{}}#2\par}
 \newcommand{\nmdoi}[1]{\href{https://doi.org/#1}{\color{pblue}doi:#1}}

@@ -1,11 +1,12 @@
 % Pollis Domain Packages: PollisTeX.jl
 % Compile from this folder with: julia -e 'using PollisTeX; display(compile("PollisTeX.tex"))'
-% The gallery's pages are those of resources/gallery/example-NAME.pdf, which resources/gallery/gallery.jl typesets.
+% The gallery's pages are those of resources/gallery/example-NAME.pdf, which resources/gallery/gallery.jl typesets;
+% the references in each citation style are resources/citations/citations.tex, which resources/citations/citations.jl writes.
 \documentclass{pollis}
 
 \title{PollisTeX: LaTeX documents from Julia, in styles to choose from}
-\subtitle{A self-contained TeX engine, Tectonic, run from Julia, and document styles that change the look of a document
-  without changing its text}
+\subtitle{A self-contained TeX engine, Tectonic, run from Julia, and styles of documents and of citations that change
+  the look of a document without changing its text}
 \kicker{Typesetting}
 \series{Domain Packages}
 \author{2026 Antonio Saragga Seabra}
@@ -21,6 +22,10 @@
   \setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.3pt}%
   \pagethumb{#1}{1}\hfill\pagethumb{#1}{2}\hfill\pagethumb{#1}{3}\hfill\pagethumb{#1}{4}}
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
+% A citation style: its name, title, two citations in the text and its list of references
+\newcommand{\citationstyle}[5]{\par\medskip\noindent\textbf{#2}\enskip\fn{citations=#1}\hfill #3;\enskip #4\par\nobreak
+  \smallskip{\footnotesize\raggedright #5\par}}
+\newcommand{\citationentry}[1]{\par\noindent\hangindent=1.5em\hangafter=1 #1}
 
 \begin{document}
 
@@ -31,10 +36,13 @@
   by name: the vignettes, reports and books of Pollis, and any document of the user's.}
 \fact{Styles}{Pollis, the look of the Pollis vignettes; Tufte, the layout of Edward Tufte's books, with a wide margin
   for notes, captions and small figures.}
+\fact{Citations}{Econometrica, The Journal of Finance, Journal of Financial Economics, American Economic Review, APA
+  (7th edition), Chicago (author-date), IEEE and the Pollis vignettes' own, each chosen by name.}
 \fact{Package}{\package{PollisTeX}{https://github.com/Trumpingtons/PollisTeX.jl}, MIT. It runs Tectonic
   (\nmcite{tectonic2026}{Tectonic Project, 2026}), downloaded the first time it is needed.}
-\fact{Checked}{The same document compiled in every style with no error or warning; an unknown style refused with an
-  error that names it; Spinther's vignette, written for the Pollis style, the same page for page as before.}
+\fact{Checked}{The same document compiled in every style, and a document with references in every citation style,
+  with no error or warning; an unknown style or citation style refused with an error that names it; Spinther's
+  vignette, written for the Pollis style, the same page for page as before.}
 \end{factsheet}
 
 \tableofcontents
@@ -144,13 +152,57 @@ step sizes, from 798 for $\eta = 0.02$ to 82 for $\eta = 0.18$, the path of the 
 the loss along the first 60 steps. The portrait of Cauchy is a lithograph by Z.~Belliard in the Wellcome Collection,
 under the CC BY 2.0 licence.
 
+\part{Citations}
+
+\section{Choosing a citation style}
+A document chooses how its citations and its list of references look with a second option:
+\begin{verbatim}
+\documentclass[style=tufte, citations=jf]{pollis}
+\end{verbatim}
+It cites with the commands of natbib (\nmcite{daly2010}{Daly, 2010}): \fn{\textbackslash citet\{key\}} in the
+sentence, as in Fama and French (1993), \fn{\textbackslash citep\{key\}} in parentheses, as in (Fama and French,
+1993), and \fn{\textbackslash citep[p.\textasciitilde 5]\{key\}} with a page. \fn{\textbackslash bibliography\{file\}}
+lists the entries cited, from a \fn{.bib} file, under the heading References, which the table of contents lists.
+Without the option, citations are those of the Pollis vignettes. \fn{PollisTeX.citations()} lists the citation
+styles, each with its name, a title and a description, so that a program can offer them to choose from; a citation
+style that does not exist stops the document with an error that names it. The citation style sets the words and the
+punctuation; the document's style sets the list's type size and spacing and the colour of the links.
+
+\section{The citation styles side by side}
+Below are four entries, a journal article, a book, a chapter of an edited book and a working paper, in each citation
+style, as BibTeX writes them for it: first how the style cites the article and the working paper in the text, then
+its list of references. The styles of journals that print no DOI link the title to it; the others print the DOI. The
+Journal of Finance, the Journal of Financial Economics and APA write titles in sentence case: a word that keeps its
+capitals, such as WaveLab, is written in braces in the \fn{.bib} file, \fn{\{WaveLab\}}.
+
+\input{resources/citations/citations}
+
+\section{How the citation styles are made}
+Each citation style is two files in the \fn{styles} folder: \fn{pollisbib-NAME.bst}, the BibTeX style that writes the
+list of references, and \fn{pollisbib-NAME.tex}, the natbib settings of the citations in the text. The BibTeX styles
+are made from econ.bst, Shiro Takeda's style for papers in economics (\nmcite{takeda2022}{Takeda, 2022}), in which
+each choice, such as the order and initials of the names, when to write et al., and the punctuation around the year,
+the title, the journal, the volume and the pages, is a function of one line. The script \fn{gen/citations.jl} of the
+package reads econ.bst from Tectonic's bundle, gives each style its settings, and writes it under its new name, with a
+note that names econ.bst, as its licence, the LaTeX Project Public License, asks of a changed file. It also changes a
+few of econ.bst's functions for every style: the editors' names have an order of their own and their own word between
+two names; a chapter's pages and a publisher with no city have punctuation of their own; and a working paper is named
+by its series and number alone, as in NBER Working Paper 26340, with ``Technical Report'' only when the entry gives a
+type or a number. The four entries above are in \fn{resources/citations/cited.bib}; the script \fn{citations.jl}
+beside it typesets them in each citation style and writes what is shown here, \fn{citations.tex}, from the
+\fn{.bbl} file BibTeX wrote.
+
 \backmatter
 \section{References}
 {\footnotesize\raggedright\setlength{\parskip}{1pt}
+\nmref{daly2010}{Daly, P. W. (2010). \emph{Natural Sciences Citations and References (Author-Year and Numerical
+Schemes)}, natbib version 8.31b. LaTeX package. \url{https://ctan.org/pkg/natbib}}
 \nmref{kochenderfer2019}{Kochenderfer, M. J. and Wheeler, T. A. (2019). \emph{Algorithms for Optimization}. MIT
 Press.}
 \nmref{kochenderfer2022}{Kochenderfer, M. J., Wheeler, T. A. and Wray, K. H. (2022). \emph{Algorithms for Decision
 Making}. MIT Press.}
+\nmref{takeda2022}{Takeda, S. (2022). \emph{econ.bst: BibTeX style file for papers in economics}, version 3.1.1.
+LaTeX Project Public License 1.3c. \url{https://github.com/ShiroTakeda/econ-bst}}
 \nmref{tectonic2026}{Tectonic Project (2026). \emph{Tectonic: a modernized, complete, self-contained TeX/LaTeX engine}, version 0.17.0.
 Software, MIT licence. \url{https://tectonic-typesetting.github.io}}
 \nmref{tufte1983}{Tufte, E. R. (1983). \emph{The Visual Display of Quantitative Information}. Graphics Press.}
