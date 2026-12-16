@@ -35,7 +35,8 @@
 \fact{Purpose}{To typeset LaTeX documents from Julia with nothing else to install, and to give them a look chosen
   by name: the vignettes, reports and books of Pollis, and any document of the user's.}
 \fact{Styles}{Pollis, the look of the Pollis vignettes; Tufte, the layout of Edward Tufte's books, with a wide margin
-  for notes, captions and small figures; Classic, the look of the classic LaTeX textbook, in Latin Modern.}
+  for notes, captions and small figures; Classic, the look of the classic LaTeX textbook, in Latin Modern; Discreet, a quiet modern look in Libertinus, with
+  greys and one muted blue.}
 \fact{Citations}{Econometrica, The Journal of Finance, Journal of Financial Economics, American Economic Review, APA
   (7th edition), Chicago (author-date), IEEE and the Pollis vignettes' own, each chosen by name.}
 \fact{Package}{\package{PollisTeX}{https://github.com/Trumpingtons/PollisTeX.jl}, MIT. It runs Tectonic
@@ -92,34 +93,34 @@ document with an error that names it.
 Every style knows the same commands, so a document changes its look by changing its style alone. Each style sets them
 in its own way:
 
-\begin{valuetable}{>{\raggedright\arraybackslash}p{30mm}LLL}
-Command & Pollis & Tufte & Classic\\\midrule
-\fn{\textbackslash title}, \fn{\textbackslash subtitle}, \fn{\textbackslash kicker} & The topic in amber capitals, the title in navy, the line below it in grey & The topic in small capitals, the title in italics & Centred: the topic in small capitals, the title, the line below it in italics\\
-\fn{\textbackslash series} & The Pollis logo and the series at the head of the page & The series above the title, the logo in the margin & The logo and the series above the title\\
-\fn{\textbackslash author}, \fn{\textbackslash date}, \fn{\textbackslash license}, \fn{\textbackslash credit}, \fn{\textbackslash contact} & At the foot of the last page, with \fn{\textbackslash makecredit} & The author and date below the title as well & The author and date below the title as well\\
-\fn{factsheet}, \fn{\textbackslash fact} & Key facts in a pale blue box & Key facts between two thin rules & Key facts set as an abstract, each label in bold\\
-\fn{\textbackslash part}, \fn{\textbackslash section}, \fn{\textbackslash subsection} & Bold, numbers in amber, an amber rule below each part & Italics, numbers in dark red & Bold; parts centred, in the running text\\
-\fn{\textbackslash appendix}, \fn{\textbackslash backmatter}, \fn{\textbackslash mainmatter} & The Appendix lettered A, B...; the back matter unnumbered; the text from an odd page & The same & The same, the back matter in the running text\\
-\fn{\textbackslash sidenote}, \fn{\textbackslash footnote} & A footnote & A numbered note in the margin & A footnote\\
-\fn{\textbackslash marginnote} & An unnumbered footnote & An unnumbered note in the margin & An unnumbered footnote\\
-\fn{figure}, \fn{table} & A float, its caption below & Set where it is written, its caption in the margin & A float, its caption below\\
-\fn{marginfigure}, \fn{margintable} & In the text, 45~mm wide, its caption beside it & In the margin, its caption below & In the text, 45~mm wide, its caption beside it\\
-\fn{algorithm}, \fn{example} & A pale box and a box with an amber rule, the caption above & A shaded box and one between rules, the caption in the margin & An algorithm between rules, its caption at its head; an example as a theorem, ending with a square\\
-\fn{fullwidth} & The text's width & The text and the margin & The text's width\\
-\fn{pbox}, \fn{nbox}, \fn{valuetable} & Boxes in pale blue and navy; a table with rules & A rule on the left and a shaded box; the same table & A framed box and a shaded box; the same table\\
+\begin{valuetable}{>{\raggedright\arraybackslash}p{26mm}LLLL}
+Command & Pollis & Tufte & Classic & Discreet\\\midrule
+\fn{\textbackslash title}, \fn{\textbackslash subtitle}, \fn{\textbackslash kicker} & The topic in amber capitals, the title in navy, the line below it in grey & The topic in small capitals, the title in italics & Centred: the topic in small capitals, the title, the line below it in italics & Ranged left: the topic in blue capitals, the title in Source Sans Pro Light\\
+\fn{\textbackslash series} & The Pollis logo and the series at the head of the page & The series above the title, the logo in the margin & The logo and the series above the title & The same\\
+\fn{\textbackslash author}, \fn{\textbackslash date}, \fn{\textbackslash license}, \fn{\textbackslash credit}, \fn{\textbackslash contact} & At the foot of the last page, with \fn{\textbackslash makecredit} & The author and date below the title as well & The author and date below the title as well & The author and date below the title as well\\
+\fn{factsheet}, \fn{\textbackslash fact} & Key facts in a pale blue box & Key facts between two thin rules & Key facts set as an abstract, each label in bold & Key facts with no box or rules, the labels in grey capitals\\
+\fn{\textbackslash part}, \fn{\textbackslash section}, \fn{\textbackslash subsection} & Bold, numbers in amber, an amber rule below each part & Italics, numbers in dark red & Bold; parts centred, in the running text & Source Sans Pro, numbers in blue; parts in the running text\\
+\fn{\textbackslash appendix}, \fn{\textbackslash backmatter}, \fn{\textbackslash mainmatter} & The Appendix lettered A, B...; the back matter unnumbered; the text from an odd page & The same & The same, the back matter in the running text & The same as Classic\\
+\fn{\textbackslash sidenote}, \fn{\textbackslash footnote} & A footnote & A numbered note in the margin & A footnote & A footnote\\
+\fn{\textbackslash marginnote} & An unnumbered footnote & An unnumbered note in the margin & An unnumbered footnote & An unnumbered footnote\\
+\fn{figure}, \fn{table} & A float, its caption below & Set where it is written, its caption in the margin & A float, its caption below & A float, its caption below, the label in blue\\
+\fn{marginfigure}, \fn{margintable} & In the text, 45~mm wide, its caption beside it & In the margin, its caption below & In the text, 45~mm wide, its caption beside it & The same as Classic\\
+\fn{algorithm}, \fn{example} & A pale box and a box with an amber rule, the caption above & A shaded box and one between rules, the caption in the margin & An algorithm between rules, its caption at its head; an example as a theorem, ending with a square & A pale grey box and a thin line on the left, the caption above\\
+\fn{fullwidth} & The text's width & The text and the margin & The text's width & The text's width\\
+\fn{pbox}, \fn{nbox}, \fn{valuetable} & Boxes in pale blue and navy; a table with rules & A rule on the left and a shaded box; the same table & A framed box and a shaded box; the same table & A pale grey box and a thin line on the left; the same table\\
 \end{valuetable}
 
 The colours a document of the Pollis style names (\fn{navy}, \fn{deepamber} and the others) are given in every style,
 so that a document written for one compiles in the others unchanged.
 
 \section{The styles side by side}
-Figures~\ref{fig:pollis}, \ref{fig:tufte} and~\ref{fig:classic} show the first four pages of the same document, a short account of
+Figures~\ref{fig:pollis} to~\ref{fig:discreet} show the first four pages of the same document, a short account of
 gradient descent, in each style. It has a fact sheet and a table of contents, two parts, an equation, footnotes with
 mathematics, a portrait, a diagram, a plot of the iterates and one of the loss, a table, an algorithm in Julia, a
 worked example and references. In the Pollis style the notes go to the foot of the page and the figures for the margin
 into the text, beside their captions; in the Tufte style the notes, the captions, the portrait, the table and the plot
-of the loss go to the margin, beside the text they belong to; the classic style sets them as the Pollis style does, in
-another type and with the parts in the running text.
+of the loss go to the margin, beside the text they belong to; the classic and discreet styles set them as the Pollis
+style does, in another type and with the parts in the running text.
 
 \begin{figure}[ht]
   \fourpages{resources/gallery/example-pollis.pdf}
@@ -151,10 +152,21 @@ examples the same way.
   \label{fig:classic}
 \end{figure}
 
+\begin{figure}[ht]
+  \fourpages{resources/gallery/example-discreet.pdf}
+  \caption{The discreet style: Libertinus on one column with wide margins, headings in Source Sans Pro of regular weight,
+  no running head, the page number alone at the foot; greys and one muted blue, no rules and no frames.}
+  \label{fig:discreet}
+\end{figure}
+
 The classic style is the look most books and papers set in LaTeX have had: Latin Modern, a version of the Computer
 Modern typefaces Donald Knuth drew for TeX (\nmcite{knuth1986}{Knuth, 1986}), for the text and the mathematics; bold
 numbered headings; a running head; notes at the foot of the page; figures and tables that float, their captions below
 them; algorithms between rules and examples set as theorems are.
+
+The discreet style keeps out of the reader's way: Libertinus, a serif made for long reading, with its own mathematics;
+headings of regular weight in a sans-serif; no running head, rules or frames; and one muted blue, for the numbers, the
+labels of captions and the links.
 
 \section{How the gallery is made}
 The example is one file, \fn{resources/gallery/example.tex}, written for the Pollis style. The script beside it,
