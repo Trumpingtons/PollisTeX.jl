@@ -1,0 +1,43 @@
+% pollisalg-fortress.tex: the algorithm style fortress, after the code of the Fortress language as its specification
+% sets it: the keywords in typewriter type (for, do, if, then, elif, else, end, while, requires, ensures); a block
+% opened by do or then and closed by end alone; a procedure written name(arguments) = do; names in italics; := for an
+% assignment, ← for the variable of a for loop and a colon for a range (1:n); ∧, ∨ and ¬ for and, or and not;
+% comments between (* and *). Read by pollis.cls and pollisslides.cls for algorithms=fortress.
+\DeclareRobustCommand{\TO}{\mathbin{:}}
+\DeclareRobustCommand{\DOWNTO}{\mathrel{\texttt{downto}}}
+\DeclareRobustCommand{\AND}{\land}
+\DeclareRobustCommand{\OR}{\lor}
+\DeclareRobustCommand{\NOT}{\lnot}
+\DeclareRobustCommand{\TRUE}{\texttt{true}}
+\DeclareRobustCommand{\FALSE}{\texttt{false}}
+\algrenewcommand\algorithmicend{\texttt{end}}
+\algrenewcommand\algorithmicdo{\texttt{do}}
+\algrenewcommand\algorithmicwhile{\texttt{while}}
+\algrenewcommand\algorithmicfor{\texttt{for}}
+\algrenewcommand\algorithmicforall{\texttt{for}}
+\algrenewcommand\algorithmicloop{\texttt{while} \texttt{true} \texttt{do}}
+\algrenewcommand\algorithmicrepeat{\texttt{do}}
+\algrenewcommand\algorithmicuntil{\texttt{until}}
+\algrenewcommand\algorithmicif{\texttt{if}}
+\algrenewcommand\algorithmicthen{\texttt{then}}
+\algrenewcommand\algorithmicelse{\texttt{else}}
+\algrenewcommand\algorithmicrequire{\texttt{requires}}
+\algrenewcommand\algorithmicensure{\texttt{ensures}}
+\algrenewcommand\algorithmicreturn{\texttt{return}}
+\algrenewcommand\textproc{\textit}
+% := for an assignment, but ← for the variable of a for loop
+\def\pollis@assign{\mathrel{:=}}
+\algrenewcommand\ALG@beginalgorithmic{\let\gets\pollis@assign}
+\algrenewtext{For}[1]{\algorithmicfor\ {\let\gets\leftarrow#1}\ \algorithmicdo}
+\algrenewtext{ForAll}[1]{\algorithmicforall\ {\let\gets\leftarrow#1}\ \algorithmicdo}
+\algrenewtext{ElsIf}[1]{\texttt{elif}\ #1\ \algorithmicthen}
+\algrenewtext{Procedure}[2]{\textproc{#1}(#2) $=$ \algorithmicdo}
+\algrenewtext{Function}[2]{\textproc{#1}(#2) $=$ \algorithmicdo}
+\algrenewtext{EndWhile}{\algorithmicend}
+\algrenewtext{EndFor}{\algorithmicend}
+\algrenewtext{EndLoop}{\algorithmicend}
+\algrenewtext{EndIf}{\algorithmicend}
+\algrenewtext{EndProcedure}{\algorithmicend}
+\algrenewtext{EndFunction}{\algorithmicend}
+\algrenewcommand\algorithmiccomment[1]{\hfill\texttt{(*}~#1~\texttt{*)}}
+\algrenewcommand\alglinenumber[1]{\footnotesize #1}

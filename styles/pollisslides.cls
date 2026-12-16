@@ -1,7 +1,8 @@
 % Pollis slides: \documentclass[style=NAME]{pollisslides} sets beamer slides, 16:9, in one of the styles of PollisTeX,
 % so that a deck matches a report of the same style: each style's slides are a theme of their own,
 % pollisslides-NAME.sty, in this folder (PollisTeX.styles() lists the styles). citations=NAME chooses how citations
-% and references look, as in \documentclass{pollis} (PollisTeX.citations() lists them).
+% and references look, and algorithms=NAME how algorithms look, as in \documentclass{pollis} (PollisTeX.citations()
+% and PollisTeX.algorithms() list them).
 %
 % Before the first frame: \title, \subtitle, \author, \date, and \kicker (the topic, above the title), \series (a
 % series of Pollis: the Pollis logo and name then head the title frame), \license, \credit and \contact. Frames as in
@@ -15,6 +16,7 @@
 \SetupKeyvalOptions{family=pollis, prefix=pollis@}
 \DeclareStringOption[pollis]{style}
 \DeclareStringOption[pollis]{citations}
+\DeclareStringOption[pollis]{algorithms}
 \def\pollis@options{}
 \DeclareDefaultOption{\edef\pollis@options{\pollis@options,\CurrentOption}}
 \ProcessKeyvalOptions*
@@ -134,3 +136,5 @@
 \setlength{\bibsep}{2pt}
 \setlength{\bibhang}{1.5em}
 \ifdefined\pollis@bibsetup\pollis@bibsetup\fi
+% The algorithm style, as in \documentclass{pollis}
+\input{pollisalg.tex}

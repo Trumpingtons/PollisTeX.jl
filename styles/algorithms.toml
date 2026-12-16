@@ -1,0 +1,18 @@
+# The algorithm styles of \documentclass[algorithms=NAME]{pollis}: each the file pollisalg-NAME.tex in this folder,
+# which sets the algorithms written with the commands of algpseudocode
+
+[pollis]
+title = "Pollis"
+description = "As algpseudocode sets them: keywords in bold, each block closed by its end line (end for, end if), names of procedures in small capitals, comments at the right after a triangle."
+
+[lined]
+title = "Lined"
+description = "As algorithm2e sets a lined algorithm: keywords in bold, no end lines, a thin line down the left of each block."
+
+[clrs]
+title = "CLRS"
+description = "As Introduction to Algorithms (Cormen, Leiserson, Rivest and Stein) sets its procedures: the name in small capitals and no keyword before it, keywords in bold with no do or then, blocks by indentation alone, comments after //."
+
+[fortress]
+title = "Fortress"
+description = "After the code of the Fortress language: keywords in typewriter type, a block opened by do or then and closed by end, := for an assignment, ← in a for loop, 1:n for a range, ∧ and ∨, comments between (* and *)."

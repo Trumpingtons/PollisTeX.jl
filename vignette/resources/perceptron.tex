@@ -1,0 +1,20 @@
+% The learning rule of the perceptron, written with the commands of algpseudocode: the algorithm the vignette sets in
+% each algorithm style
+\begin{algorithmic}[1]
+\Require examples $x_i$ with labels $y_i \in \{-1, 1\}$, $i = 1, \dots, n$
+\Ensure weights $w$ that separate them, if any do
+\Procedure{Perceptron}{$x, y, n$}
+  \State $w \gets 0$
+  \State $\mathit{done} \gets \FALSE$
+  \While{$\NOT \mathit{done}$}
+    \State $\mathit{done} \gets \TRUE$
+    \For{$i \gets 1 \TO n$}
+      \If{$y_i \, (w \cdot x_i) \le 0$} \Comment{wrong side}
+        \State $w \gets w + y_i x_i$
+        \State $\mathit{done} \gets \FALSE$
+      \EndIf
+    \EndFor
+  \EndWhile
+  \State \Return $w$
+\EndProcedure
+\end{algorithmic}

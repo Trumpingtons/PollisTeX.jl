@@ -1,0 +1,25 @@
+% pollisalg-clrs.tex: the algorithm style clrs, as Introduction to Algorithms (Cormen, Leiserson, Rivest and Stein)
+% sets its procedures: the name of a procedure in small capitals with its arguments, and no keyword before it; the
+% keywords in bold, with no do or then; blocks shown by their indentation alone, with no end lines; comments after //;
+% line numbers with no colon; TRUE and FALSE in small capitals. Read by pollis.cls and pollisslides.cls for
+% algorithms=clrs.
+\DeclareRobustCommand{\TO}{\mathrel{\textbf{to}}}
+\DeclareRobustCommand{\DOWNTO}{\mathrel{\textbf{downto}}}
+\DeclareRobustCommand{\AND}{\mathbin{\textbf{and}}}
+\DeclareRobustCommand{\OR}{\mathbin{\textbf{or}}}
+\DeclareRobustCommand{\NOT}{\mathop{\textbf{not}}}
+\DeclareRobustCommand{\TRUE}{\textsc{true}}
+\DeclareRobustCommand{\FALSE}{\textsc{false}}
+\algrenewcommand\algorithmicforall{\textbf{for each}}
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+\algrenewtext{While}[1]{\algorithmicwhile\ #1}
+\algrenewtext{For}[1]{\algorithmicfor\ #1}
+\algrenewtext{ForAll}[1]{\algorithmicforall\ #1}
+\algrenewtext{If}[1]{\algorithmicif\ #1}
+\algrenewtext{ElsIf}[1]{\textbf{elseif}\ #1}
+\algrenewtext{Procedure}[2]{\textproc{#1}(#2)}
+\algrenewtext{Function}[2]{\textproc{#1}(#2)}
+\algtext*{EndWhile}\algtext*{EndFor}\algtext*{EndLoop}\algtext*{EndIf}\algtext*{EndProcedure}\algtext*{EndFunction}
+\algrenewcommand\algorithmiccomment[1]{\quad// #1}
+\algrenewcommand\alglinenumber[1]{\footnotesize #1}

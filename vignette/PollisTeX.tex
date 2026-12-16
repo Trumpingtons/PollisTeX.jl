@@ -2,11 +2,12 @@
 % Compile from this folder with: julia -e 'using PollisTeX; display(compile("PollisTeX.tex"))'
 % The gallery's pages are those of resources/gallery/example-NAME.pdf and slides-NAME.pdf, which resources/gallery/gallery.jl typesets;
 % the references in each citation style are resources/citations/citations.tex, which resources/citations/citations.jl writes.
+% The algorithm in each algorithm style is resources/perceptron.tex.
 \documentclass{pollis}
 
 \title{PollisTeX: LaTeX documents from Julia, in styles to choose from}
-\subtitle{A self-contained TeX engine, Tectonic, run from Julia, and styles of documents and of citations that change
-  the look of a document without changing its text}
+\subtitle{A self-contained TeX engine, Tectonic, run from Julia, and styles of documents, of citations and of
+  algorithms that change the look of a document without changing its text}
 \kicker{Typesetting}
 \series{Domain Packages}
 \author{2026 Antonio Saragga Seabra}
@@ -26,6 +27,10 @@
 \newcommand{\citationstyle}[5]{\par\medskip\noindent\textbf{#2}\enskip\fn{citations=#1}\hfill #3;\enskip #4\par\nobreak
   \smallskip{\footnotesize\raggedright #5\par}}
 \newcommand{\citationentry}[1]{\par\noindent\hangindent=1.5em\hangafter=1 #1}
+% The perceptron in an algorithm style: its settings read in a group, so that they end with it
+\newcommand{\algorithmstyle}[2]{\begin{minipage}[t]{0.485\linewidth}\begingroup\makeatletter
+  \input{pollisalg-#1.tex}\makeatother\begin{algorithm}{#2, \fn{algorithms=#1}.}\input{resources/perceptron}\end{algorithm}%
+  \endgroup\end{minipage}}
 
 \begin{document}
 
@@ -39,10 +44,12 @@
   greys and one muted blue. Beamer slides in the same four styles, so that a deck matches its report.}
 \fact{Citations}{Econometrica, The Journal of Finance, Journal of Financial Economics, American Economic Review, APA
   (7th edition), Chicago (author-date), IEEE and the Pollis vignettes' own, each chosen by name.}
+\fact{Algorithms}{Written once with the commands of algpseudocode and set in one of four looks: algpseudocode's own,
+  algorithm2e's lined, that of Introduction to Algorithms, or after the code of the Fortress language.}
 \fact{Package}{\package{PollisTeX}{https://github.com/Trumpingtons/PollisTeX.jl}, MIT. It runs Tectonic
   (\nmcite{tectonic2026}{Tectonic Project, 2026}), downloaded the first time it is needed.}
 \fact{Checked}{The same document and the same slides compiled in every style, and a document with references in
-  every citation style, with no error or warning; an unknown style or citation style refused with an error that names it; Spinther's
+  every citation style, and an algorithm in every algorithm style, with no error or warning; an unknown style or citation style refused with an error that names it; Spinther's
   vignette, written for the Pollis style, the same page for page as before.}
 \end{factsheet}
 
@@ -219,6 +226,82 @@ type or a number. The four entries above are in \fn{resources/citations/cited.bi
 beside it typesets them in each citation style and writes what is shown here, \fn{citations.tex}, from the
 \fn{.bbl} file BibTeX wrote.
 
+\part{Algorithms}
+
+\section{Choosing an algorithm style}
+A document chooses how its algorithms look with a third option:
+\begin{verbatim}
+\documentclass[style=tufte, algorithms=fortress]{pollis}
+\end{verbatim}
+An algorithm is written once, with the commands of algpseudocode (\nmcite{szasz2005}{Szász, 2005}), in the
+\fn{algorithm} environment of the document's style, which numbers it and sets its caption:
+\begin{verbatim}
+\begin{algorithm}{The perceptron.}
+\begin{algorithmic}[1]
+\Procedure{Perceptron}{$x, y, n$}
+  \State $w \gets 0$
+  \For{$i \gets 1 \TO n$}
+    \If{$y_i \, (w \cdot x_i) \le 0$} \Comment{wrong side}
+      \State $w \gets w + y_i x_i$
+    \EndIf
+  \EndFor
+  \State \Return $w$
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+\end{verbatim}
+\begin{sloppypar}
+The commands are algpseudocode's: \fn{\textbackslash Procedure} and \fn{\textbackslash Function}, \fn{\textbackslash For},
+\fn{\textbackslash ForAll}, \fn{\textbackslash While}, \fn{\textbackslash Repeat} and \fn{\textbackslash Until},
+\fn{\textbackslash Loop}, \fn{\textbackslash If}, \fn{\textbackslash ElsIf} and \fn{\textbackslash Else}, each closed by
+its \fn{\textbackslash End...}, and \fn{\textbackslash State}, \fn{\textbackslash Return}, \fn{\textbackslash Call},
+\fn{\textbackslash Comment}, \fn{\textbackslash Require} and \fn{\textbackslash Ensure};
+\fn{\textbackslash begin\{algorithmic\}[1]} numbers every line. An assignment is written \fn{\textbackslash gets}.
+Seven keywords are commands of PollisTeX, written in mathematics, so that each style sets them as its own:
+\fn{\textbackslash TO}, \fn{\textbackslash DOWNTO}, \fn{\textbackslash AND}, \fn{\textbackslash OR},
+\fn{\textbackslash NOT}, \fn{\textbackslash TRUE} and \fn{\textbackslash FALSE}. Without the option, algorithms are
+set in the style \fn{pollis}. \fn{PollisTeX.algorithms()} lists the algorithm styles, each with its name, a title and
+a description; an algorithm style that does not exist stops the document with an error that names it. Slides choose
+theirs with the same option. A document that loads algorithm2e, algorithmicx or algpseudocode itself keeps its own
+algorithms.
+\end{sloppypar}
+
+\section{The algorithm styles side by side}
+Algorithms~1 to~4 are one source, the learning rule of the perceptron
+(\nmcite{rosenblatt1958}{Rosenblatt, 1958}) in the form textbooks give it, set in each algorithm style, in the Pollis
+style of this document.
+\begin{itemize}
+\item \textbf{Pollis} sets an algorithm as algpseudocode does: keywords in bold, each block closed by its end line
+  (end for, end if), names of procedures in small capitals, comments at the right after a triangle.
+\item \textbf{Lined} sets it as algorithm2e (\nmcite{fiorio2017}{Fiorio, 2017}) sets a lined algorithm: no end lines,
+  and a thin line down the left of each block, from its first line to its last.
+\item \textbf{CLRS} sets it as Introduction to Algorithms (\nmcite{cormen2022}{Cormen et al., 2022}) sets its
+  procedures: the name in small capitals, with no keyword before it; keywords in bold, with no do or then; blocks shown
+  by their indentation alone; comments after //; Input and Output for what the algorithm takes and gives.
+\item \textbf{Fortress} sets it after the code of the Fortress language as its specification sets it
+  (\nmcite{allen2008}{Allen et al., 2008}): keywords in typewriter type; a procedure written
+  \emph{name}(arguments) = do; a block closed by end alone; := for an assignment and ← for the variable of a for loop;
+  $1 : n$ for a range; $\lnot$, $\land$ and $\lor$ for not, and and or; comments between (* and *); requires and ensures.
+\end{itemize}
+
+\algorithmstyle{pollis}{Pollis}\hfill\algorithmstyle{lined}{Lined}\par\medskip
+\algorithmstyle{clrs}{CLRS}\hfill\algorithmstyle{fortress}{Fortress}\par
+
+\section{How the algorithm styles are made}
+Each algorithm style is a file of the \fn{styles} folder, \fn{pollisalg-NAME.tex}, which the classes read at the end
+of the preamble, once algpseudocode is loaded. It renames the keywords and rewrites the lines that open and close the
+blocks with algorithmicx's own commands, \fn{\textbackslash algrenewcommand} and \fn{\textbackslash algrenewtext}, and
+leaves an end line out with \fn{\textbackslash algtext*}. The lines of the lined style are drawn at the start of each
+line of the algorithm, one for each block the line is in, a strut high, so that those of one line meet those of the
+next. An end line left out is still an empty line to algorithmicx: PollisTeX sets it at the baseline of the line
+before it, so that the lines after it keep their distance. The settings end with the group they are read in, so that
+a document can show several algorithm styles, each in a group, as this one does:
+\begin{verbatim}
+\begingroup\makeatletter\input{pollisalg-lined.tex}\makeatother
+  \begin{algorithm}{...} ... \end{algorithm}
+\endgroup
+\end{verbatim}
+
 \part{Slides}
 
 \section{Choosing the style of slides}
@@ -274,14 +357,24 @@ does the example document.
 \backmatter
 \section{References}
 {\footnotesize\raggedright\setlength{\parskip}{1pt}
+\nmref{allen2008}{Allen, E., Chase, D., Hallett, J., Luchangco, V., Maessen, J.-W., Ryu, S., Steele, G. L., Jr. and
+Tobin-Hochstadt, S. (2008). \emph{The Fortress Language Specification}, version 1.0. Sun Microsystems.}
+\nmref{cormen2022}{Cormen, T. H., Leiserson, C. E., Rivest, R. L. and Stein, C. (2022). \emph{Introduction to
+Algorithms}, 4th edition. MIT Press.}
 \nmref{daly2010}{Daly, P. W. (2010). \emph{Natural Sciences Citations and References (Author-Year and Numerical
 Schemes)}, natbib version 8.31b. LaTeX package. \url{https://ctan.org/pkg/natbib}}
+\nmref{fiorio2017}{Fiorio, C. (2017). \emph{algorithm2e.sty: package for algorithms}, release 5.2. LaTeX package.
+\url{https://ctan.org/pkg/algorithm2e}}
 \nmref{knuth1986}{Knuth, D. E. (1986). \emph{Computers \& Typesetting, Volume E: Computer Modern Typefaces}.
 Addison-Wesley.}
 \nmref{kochenderfer2019}{Kochenderfer, M. J. and Wheeler, T. A. (2019). \emph{Algorithms for Optimization}. MIT
 Press.}
 \nmref{kochenderfer2022}{Kochenderfer, M. J., Wheeler, T. A. and Wray, K. H. (2022). \emph{Algorithms for Decision
 Making}. MIT Press.}
+\nmref{rosenblatt1958}{Rosenblatt, F. (1958). The perceptron: a probabilistic model for information storage and
+organization in the brain. \emph{Psychological Review}, 65(6), 386--408. \nmdoi{10.1037/h0042519}}
+\nmref{szasz2005}{Szász, J. (2005). \emph{The algorithmicx package}, version 1.2. LaTeX package.
+\url{https://ctan.org/pkg/algorithmicx}}
 \nmref{takeda2022}{Takeda, S. (2022). \emph{econ.bst: BibTeX style file for papers in economics}, version 3.1.1.
 LaTeX Project Public License 1.3c. \url{https://github.com/ShiroTakeda/econ-bst}}
 \nmref{tantau2022}{Tantau, T., Wright, J. and Miletić, V. (2022). \emph{The beamer class: User Guide for version 3.66}.

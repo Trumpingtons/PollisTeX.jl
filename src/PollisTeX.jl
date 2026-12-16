@@ -15,7 +15,7 @@ using SHA: sha256
 using TOML: parsefile
 import Pkg
 
-export tectonic, compile, styles, citations
+export tectonic, compile, styles, citations, algorithms
 
 const ARTIFACTS = joinpath(@__DIR__, "..", "Artifacts.toml")
 
@@ -39,6 +39,17 @@ The citation styles a document can choose with `\\documentclass[citations=NAME]{
 cites with natbib's `\\citet` and `\\citep` and lists its references with `\\bibliography{FILE}`.
 """
 citations() = listed("citations.toml")
+
+"""
+	algorithms() -> Vector
+
+The algorithm styles a document can choose with `\\documentclass[algorithms=NAME]{pollis}`, and slides with
+`\\documentclass[algorithms=NAME]{pollisslides}`, each with its `name`, the `title` to show for it and a `description`
+of how its algorithms look, sorted by name. An algorithm is written once with the commands of algpseudocode
+(`\\begin{algorithmic}`, `\\Procedure`, `\\For`, `\\If`, `\\State`, `\\Return`, `\\Comment`...) and the keywords
+`\\TO`, `\\DOWNTO`, `\\AND`, `\\OR`, `\\NOT`, `\\TRUE` and `\\FALSE`; the style sets its look.
+"""
+algorithms() = listed("algorithms.toml")
 
 """The entries of a TOML file of the styles folder, sorted by name."""
 function listed(file)

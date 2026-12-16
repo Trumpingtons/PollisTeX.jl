@@ -72,7 +72,7 @@ The model is $y = \beta_0 + \beta_1 x + \varepsilon$.
 			unknown = joinpath(dir, "unknown.tex")
 			write(unknown, replace(document, "style=STYLE, 11pt" => "style=nosuch"))
 			r = compile(unknown)
-			@test (r.pdf, r.problems) == (nothing, [PollisTeX.Problem(:error, "pollis.cls", 20, "Class pollis Error: There is no style `nosuch'.")])
+			@test (r.pdf, r.problems) == (nothing, [PollisTeX.Problem(:error, "pollis.cls", 23, "Class pollis Error: There is no style `nosuch'.")])
 		end
 	end
 	@testset "citations" begin
@@ -105,7 +105,72 @@ The model is $y = \beta_0 + \beta_1 x + \varepsilon$.
 			unknown = joinpath(dir, "unknown.tex")
 			write(unknown, replace(document, "STYLE" => "pollis", "CITATIONS" => "nosuch"))
 			r = compile(unknown)
-			@test (r.pdf, r.problems) == (nothing, [PollisTeX.Problem(:error, "pollis.cls", 29, "Class pollis Error: There is no citation style `nosuch'.")])
+			@test (r.pdf, r.problems) == (nothing, [PollisTeX.Problem(:error, "pollis.cls", 32, "Class pollis Error: There is no citation style `nosuch'.")])
+		end
+	end
+	@testset "algorithms" begin
+		@test [a.name for a in algorithms()] == ["clrs", "fortress", "lined", "pollis"]
+		mktempdir() do dir
+			document = raw"""
+				\documentclass[style=STYLE, algorithms=ALGORITHMS]{pollis}
+				\begin{document}
+				\begin{algorithm}{The perceptron.}
+				\begin{algorithmic}[1]
+				\Require examples $x_i$ with labels $y_i$
+				\Procedure{Perceptron}{$x, y, n$}
+				  \State $w \gets 0$
+				  \While{$\NOT \mathit{done} \AND \TRUE$}
+				    \For{$i \gets 1 \TO n$}
+				      \If{$y_i \, (w \cdot x_i) \le 0$} \Comment{wrong side}
+				        \State $w \gets w + y_i x_i$
+				      \ElsIf{$\FALSE \OR \TRUE$}
+				        \State \Call{Sign}{$w$}
+				      \Else
+				        \State $w \gets w$
+				      \EndIf
+				    \EndFor
+				  \EndWhile
+				  \State \Return $w$
+				\EndProcedure
+				\end{algorithmic}
+				\end{algorithm}
+				\end{document}
+				"""
+			for style in styles(), algorithm in algorithms()
+				file = joinpath(dir, "algorithm-$(style.name)-$(algorithm.name).tex")
+				write(file, replace(document, "STYLE" => style.name, "ALGORITHMS" => algorithm.name))
+				r = compile(file)
+				@test (style.name, algorithm.name, r.pdf, r.problems) == (style.name, algorithm.name, joinpath(dir, "algorithm-$(style.name)-$(algorithm.name).pdf"), PollisTeX.Problem[])
+			end
+			# A document with algorithm2e of its own keeps it
+			own = joinpath(dir, "own.tex")
+			write(own, raw"""
+				\documentclass{pollis}
+				\usepackage[ruled]{algorithm2e}
+				\begin{document}
+				\begin{algorithm}[H]\For{$i \in 1:n$}{$w \leftarrow w + x_i$}\caption{Own}\end{algorithm}
+				\end{document}
+				""")
+			r = compile(own)
+			# algorithm2e's own source has bytes that are not UTF-8, which XeTeX warns of
+			@test (r.pdf, filter(p -> p.kind == :error, r.problems)) == (joinpath(dir, "own.pdf"), PollisTeX.Problem[])
+			slides = joinpath(dir, "slides.tex")
+			write(slides, raw"""
+				\documentclass[algorithms=fortress]{pollisslides}
+				\begin{document}
+				\begin{frame}{An algorithm}
+				\begin{algorithmic}
+				\For{$i \gets 1 \TO n$}\State $w \gets w + x_i$\EndFor
+				\end{algorithmic}
+				\end{frame}
+				\end{document}
+				""")
+			r = compile(slides)
+			@test (r.pdf, r.problems) == (joinpath(dir, "slides.pdf"), PollisTeX.Problem[])
+			unknown = joinpath(dir, "unknown.tex")
+			write(unknown, replace(document, "STYLE" => "pollis", "ALGORITHMS" => "nosuch"))
+			r = compile(unknown)
+			@test (r.pdf, r.problems) == (nothing, [PollisTeX.Problem(:error, "pollisalg.tex", 11, "Class pollis Error: There is no algorithm style `nosuch'.")])
 		end
 	end
 	@testset "slides" begin
@@ -146,7 +211,7 @@ The model is $y = \beta_0 + \beta_1 x + \varepsilon$.
 			unknown = joinpath(dir, "unknown.tex")
 			write(unknown, replace(deck, "style=STYLE" => "style=nosuch"))
 			r = compile(unknown)
-			@test (r.pdf, r.problems) == (nothing, [PollisTeX.Problem(:error, "pollisslides.cls", 120, "Class pollisslides Error: There is no style `nosuch'.")])
+			@test (r.pdf, r.problems) == (nothing, [PollisTeX.Problem(:error, "pollisslides.cls", 122, "Class pollisslides Error: There is no style `nosuch'.")])
 		end
 	end
 	@testset "warmup" begin
