@@ -116,7 +116,7 @@ The model is $y = \beta_0 + \beta_1 x + \varepsilon$.
 				\begin{document}
 				\begin{algorithm}{The perceptron.}
 				\begin{algorithmic}[1]
-				\Require examples $x_i$ with labels $y_i$
+				\Require examples $x_i \in \Type{\mathbb{R}}^d$ with labels $y_i \in \Type{Int}$
 				\Procedure{Perceptron}{$x, y, n$}
 				  \State $w \gets 0$
 				  \While{$\NOT \mathit{done} \AND \TRUE$}
@@ -130,6 +130,7 @@ The model is $y = \beta_0 + \beta_1 x + \varepsilon$.
 				      \EndIf
 				    \EndFor
 				  \EndWhile
+				  \State \Call{Print}{\String{trained}}
 				  \State \Return $w$
 				\EndProcedure
 				\end{algorithmic}

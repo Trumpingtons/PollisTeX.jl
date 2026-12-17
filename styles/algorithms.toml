@@ -15,4 +15,4 @@ description = "As Introduction to Algorithms (Cormen, Leiserson, Rivest and Stei
 
 [fortress]
 title = "Fortress"
-description = "After the code of the Fortress language: keywords in typewriter type, a block opened by do or then and closed by end, := for an assignment, ← in a for loop, 1:n for a range, ∧ and ∨, comments between (* and *)."
+description = "After the code of the Fortress language: keywords in typewriter type, a block opened by do or then and closed by end, := for an assignment, ← in a for loop, 1:n for a range, ∧ and ∨, comments between (* and *), type names in roman and strings in Courier."

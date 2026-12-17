@@ -1,8 +1,8 @@
 % pollisalg.tex: the algorithm style of a document, read by pollis.cls and pollisslides.cls after algorithms=NAME is
 % known (\pollis@algorithms). Algorithms are written with the commands of algpseudocode (\begin{algorithmic},
-% \Procedure, \For, \While, \If, \ElsIf, \Else, \State, \Return, \Call, \Comment, \Require, \Ensure) and the keywords
-% \TO, \DOWNTO, \AND, \OR, \NOT, \TRUE and \FALSE, in mathematics; pollisalg-NAME.tex sets them in its look, so that the
-% same algorithm changes its look with algorithms= alone. A document that loads algorithm2e, algorithmicx or
+% \Procedure, \For, \While, \If, \ElsIf, \Else, \State, \Return, \Call, \Comment, \Require, \Ensure), the keywords
+% \TO, \DOWNTO, \AND, \OR, \NOT, \TRUE and \FALSE, in mathematics, and \Type and \String for type names and strings;
+% pollisalg-NAME.tex sets them in its look, so that the same algorithm changes its look with algorithms= alone. A document that loads algorithm2e, algorithmicx or
 % algpseudocode itself keeps its own algorithms.
 \RequirePackage{etoolbox}
 \IfFileExists{pollisalg-\pollis@algorithms.tex}{}{%
@@ -15,4 +15,11 @@
     % An end line that a style leaves out (\algtext*) is an empty line: set at the baseline of the line before it, so
     % that the next line keeps its distance
     \patchcmd{\ALG@doentity}{\item[]\nointerlineskip}{\item[]\ifdim\prevdepth>\z@\kern-\prevdepth\fi\nointerlineskip}{}{}%
+    % A type name, \Type{Int}, in roman, and a string, \String{abc}, between its quotes in typewriter type, in every
+    % algorithm style; blackboard letters, \mathbb{R}, for the types of mathematics in the styles that have none
+    \@ifundefined{mathbb}{\RequirePackage{amsfonts}}{}%
+    % (in the roman of the text: mathastext's \Mathrm where the style sets its mathematics in the text's fonts)
+    \@ifundefined{Mathrm}{\DeclareRobustCommand{\Type}[1]{\ensuremath{\mathord{\mathrm{#1}}}}}%
+      {\DeclareRobustCommand{\Type}[1]{\ensuremath{\mathord{\Mathrm{#1}}}}}%
+    \DeclareRobustCommand{\String}[1]{\textnormal{\ttfamily\textquotedbl#1\textquotedbl}}%
     \makeatletter\input{pollisalg-\pollis@algorithms.tex}\makeatother}}}

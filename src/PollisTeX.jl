@@ -47,7 +47,8 @@ The algorithm styles a document can choose with `\\documentclass[algorithms=NAME
 `\\documentclass[algorithms=NAME]{pollisslides}`, each with its `name`, the `title` to show for it and a `description`
 of how its algorithms look, sorted by name. An algorithm is written once with the commands of algpseudocode
 (`\\begin{algorithmic}`, `\\Procedure`, `\\For`, `\\If`, `\\State`, `\\Return`, `\\Comment`...) and the keywords
-`\\TO`, `\\DOWNTO`, `\\AND`, `\\OR`, `\\NOT`, `\\TRUE` and `\\FALSE`; the style sets its look.
+`\\TO`, `\\DOWNTO`, `\\AND`, `\\OR`, `\\NOT`, `\\TRUE` and `\\FALSE`, with `\\Type{Int}` for a type name and
+`\\String{abc}` for a string; the style sets its look.
 """
 algorithms() = listed("algorithms.toml")
 

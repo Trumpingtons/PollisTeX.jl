@@ -259,7 +259,9 @@ its \fn{\textbackslash End...}, and \fn{\textbackslash State}, \fn{\textbackslas
 \fn{\textbackslash begin\{algorithmic\}[1]} numbers every line. An assignment is written \fn{\textbackslash gets}.
 Seven keywords are commands of PollisTeX, written in mathematics, so that each style sets them as its own:
 \fn{\textbackslash TO}, \fn{\textbackslash DOWNTO}, \fn{\textbackslash AND}, \fn{\textbackslash OR},
-\fn{\textbackslash NOT}, \fn{\textbackslash TRUE} and \fn{\textbackslash FALSE}. Without the option, algorithms are
+\fn{\textbackslash NOT}, \fn{\textbackslash TRUE} and \fn{\textbackslash FALSE}. Two more set a type name and a
+string: \fn{\textbackslash Type\{Int\}}, in roman, and \fn{\textbackslash String\{abc\}}, between its quotes; the types of
+mathematics are written with \fn{\textbackslash mathbb}, as $\Type{\mathbb{R}}$, in every style. Without the option, algorithms are
 set in the style \fn{pollis}. \fn{PollisTeX.algorithms()} lists the algorithm styles, each with its name, a title and
 a description; an algorithm style that does not exist stops the document with an error that names it. Slides choose
 theirs with the same option. A document that loads algorithm2e, algorithmicx or algpseudocode itself keeps its own
@@ -281,7 +283,8 @@ style of this document.
 \item \textbf{Fortress} sets it after the code of the Fortress language as its specification sets it
   (\nmcite{allen2008}{Allen et al., 2008}): keywords in typewriter type; a procedure written
   \emph{name}(arguments) = do; a block closed by end alone; := for an assignment and ← for the variable of a for loop;
-  $1 : n$ for a range; $\lnot$, $\land$ and $\lor$ for not, and and or; comments between (* and *); requires and ensures.
+  $1 : n$ for a range; $\lnot$, $\land$ and $\lor$ for not, and and or; comments between (* and *); requires and ensures; type names in roman and strings in Courier, as Fortify, the
+  Fortress tool that typesets its code, sets them.
 \end{itemize}
 
 \algorithmstyle{pollis}{Pollis}\hfill\algorithmstyle{lined}{Lined}\par\medskip

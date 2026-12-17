@@ -2,7 +2,8 @@
 % sets it: the keywords in typewriter type (for, do, if, then, elif, else, end, while, requires, ensures); a block
 % opened by do or then and closed by end alone; a procedure written name(arguments) = do; names in italics; := for an
 % assignment, ← for the variable of a for loop and a colon for a range (1:n); ∧, ∨ and ¬ for and, or and not;
-% comments between (* and *). Read by pollis.cls and pollisslides.cls for algorithms=fortress.
+% comments between (* and *); type names in roman and strings in Courier, as Fortify, the Fortress tool that typesets
+% its code, sets them. Read by pollis.cls and pollisslides.cls for algorithms=fortress.
 \DeclareRobustCommand{\TO}{\mathbin{:}}
 \DeclareRobustCommand{\DOWNTO}{\mathrel{\texttt{downto}}}
 \DeclareRobustCommand{\AND}{\land}
@@ -41,3 +42,7 @@
 \algrenewtext{EndFunction}{\algorithmicend}
 \algrenewcommand\algorithmiccomment[1]{\hfill\texttt{(*}~#1~\texttt{*)}}
 \algrenewcommand\alglinenumber[1]{\footnotesize #1}
+% Strings in Courier, as Fortify sets them: TeX Gyre Cursor, at the height of the text's lower case. Type names keep the
+% roman of pollisalg.tex, as Fortify sets them too.
+\newfontfamily\pollis@cursor{texgyrecursor-regular.otf}[Scale=MatchLowercase]
+\DeclareRobustCommand{\String}[1]{\textnormal{\pollis@cursor\textquotedbl#1\textquotedbl}}
