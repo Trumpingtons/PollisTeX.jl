@@ -102,9 +102,20 @@
 \let\pollis@marginnote\marginnote
 \renewcommand{\marginnote}[2][]{\pollis@margin{#2}}
 % A figure or a table is set where it is written, as in Tufte's books, not floated: its content in a box, its caption
-% kept until the end and set in the margin level with its top (just before the box, which cannot be parted from it),
-% stacked with the other notes there
+% kept until the end and set in the margin level with its top, on the same page
 \newsavebox{\pollis@floatbox}
+% A caption in the margin for a box set just above it: marginfix sets a note in the margin of the page on which TeX
+% finds it, so the caption comes after the box, on the page the box went to, and is moved up by the box's height (#1)
+% to stand level with its top, stacked with the other notes there
+\newcommand{\pollis@boxcaption}[2]{{\mparshift{-\dimexpr#1\relax}\pollis@margin{#2}}}
+% For a figure or a table the caption stands as high as the space between the box and the line above it (the
+% \baselineskip glue), reckoned before the box is set
+\newdimen\pollis@captionlift
+\newcommand{\pollis@captioned}[2]{%
+  \par\pollis@captionlift\dimexpr\baselineskip-\prevdepth-\ht#1\relax
+  \ifdim\prevdepth<\z@\pollis@captionlift\dimexpr\topskip-\ht#1\relax\fi
+  \ifdim\pollis@captionlift<\lineskiplimit\pollis@captionlift\lineskip\fi
+  \noindent\usebox{#1}\par\pollis@boxcaption{\ht#1+\dp#1+\pollis@captionlift}{#2}}
 \newcommand{\pollis@storecaption}[2][]{%
   \refstepcounter{\@captype}%
   \protected@xdef\pollis@caption{{\protect\pollis@caps{\csname\@captype name\endcsname}~\csname the\@captype\endcsname.}\enspace\unexpanded{#2}}%
@@ -115,8 +126,7 @@
   \begin{lrbox}{\pollis@floatbox}\begin{minipage}[t]{\linewidth}\vspace{0pt}\centering}
 \newcommand{\pollis@floatend}{%
   \end{minipage}\end{lrbox}%
-  \ifx\pollis@caption\@empty\else\pollis@margin{\pollis@caption}\nobreak\fi
-  \noindent\usebox{\pollis@floatbox}\par
+  \ifx\pollis@caption\@empty\noindent\usebox{\pollis@floatbox}\par\else\pollis@captioned{\pollis@floatbox}{\pollis@caption}\fi
   \endgroup\addvspace{\intextsep}}
 \renewenvironment{figure}[1][]{\pollis@floatbegin{figure}}{\pollis@floatend}
 \renewenvironment{table}[1][]{\pollis@floatbegin{table}}{\pollis@floatend}
@@ -251,17 +261,18 @@
 % An algorithm (its code, shaded) and an example (between two thin rules), each numbered, its caption in the margin
 % level with its top: \begin{algorithm}{Gradient descent.} ... \end{algorithm}. A document that defines an algorithm or
 % an example of its own keeps it.
+% The caption is placed after the box, as a figure's is, so that it is on the box's page, between the box and the
+% space tcolorbox leaves below it (its default, noparskip)
+\newcommand{\pollis@boxedafter}{\tcb@parfillskip@check\par\pollis@boxcaption{\tcb@height+\smallskipamount+\lineskip}{\pollis@boxedcaption}\smallskip}
 \newenvironment{pollis@algorithm}[1]{%
-  \par\refstepcounter{algorithm}%
-  \pollis@margin{{\pollis@caps{Algorithm}~\thealgorithm.}\enspace #1}%
+  \par\refstepcounter{algorithm}\def\pollis@boxedcaption{{\pollis@caps{Algorithm}~\thealgorithm.}\enspace #1}%
   \begin{tcolorbox}[enhanced, colback=shade, colframe=shade, boxrule=0pt, sharp corners, left=6pt, right=6pt,
-    top=4pt, bottom=4pt, fontupper=\small]}
+    top=4pt, bottom=4pt, fontupper=\small, after=\pollis@boxedafter]}
   {\end{tcolorbox}}
 \newenvironment{pollis@example}[1]{%
-  \par\refstepcounter{example}%
-  \pollis@margin{{\pollis@caps{Example}~\theexample.}\enspace #1}%
+  \par\refstepcounter{example}\def\pollis@boxedcaption{{\pollis@caps{Example}~\theexample.}\enspace #1}%
   \begin{tcolorbox}[enhanced, colback=white, colframe=soft, boxrule=0pt, toprule=0.5pt, bottomrule=0.5pt,
-    sharp corners, left=0pt, right=0pt, top=5pt, bottom=5pt, fontupper=\small]}
+    sharp corners, left=0pt, right=0pt, top=5pt, bottom=5pt, fontupper=\small, after=\pollis@boxedafter]}
   {\end{tcolorbox}}
 \AtEndPreamble{%
   \@ifundefined{algorithm}{\newcounter{algorithm}\let\algorithm\pollis@algorithm\let\endalgorithm\endpollis@algorithm}{}%
