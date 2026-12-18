@@ -6,7 +6,7 @@
 % It knows the commands of every style of PollisTeX (pollisstyle-pollis.cls lists them). In this style \footnote and
 % \sidenote are numbered notes in the margin, \marginnote an unnumbered one, a figure or a table is set where it is
 % written with its caption in the margin beside it, marginfigure and margintable are set in the margin, and fullwidth
-% spans the text and the margin.
+% spans the text and the margin, a figure or a table in it with its caption below, in the margin's column.
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{pollisstyle-tufte}[2026/12/17 The Tufte style]
 \def\pollis@paper{a4paper}
@@ -116,6 +116,11 @@
   \ifdim\prevdepth<\z@\pollis@captionlift\dimexpr\topskip-\ht#1\relax\fi
   \ifdim\pollis@captionlift<\lineskiplimit\pollis@captionlift\lineskip\fi
   \noindent\usebox{#1}\par\pollis@boxcaption{\ht#1+\dp#1+\pollis@captionlift}{#2}}
+% For a figure or a table across the text and the margin (fullwidth) the caption is set below the box, in the
+% margin's column, kept on the box's page
+\newcommand{\pollis@belowcaption}[2]{%
+  \noindent\usebox{#1}\par\nobreak\smallskip
+  \noindent\hfill\parbox[t]{\marginparwidth}{\pollis@marginfont #2}\par}
 \newcommand{\pollis@storecaption}[2][]{%
   \refstepcounter{\@captype}%
   \protected@xdef\pollis@caption{{\protect\pollis@caps{\csname\@captype name\endcsname}~\csname the\@captype\endcsname.}\enspace\unexpanded{#2}}%
@@ -126,7 +131,9 @@
   \begin{lrbox}{\pollis@floatbox}\begin{minipage}[t]{\linewidth}\vspace{0pt}\centering}
 \newcommand{\pollis@floatend}{%
   \end{minipage}\end{lrbox}%
-  \ifx\pollis@caption\@empty\noindent\usebox{\pollis@floatbox}\par\else\pollis@captioned{\pollis@floatbox}{\pollis@caption}\fi
+  \ifx\pollis@caption\@empty\noindent\usebox{\pollis@floatbox}\par
+  \else\ifpollis@fullwidth\pollis@belowcaption{\pollis@floatbox}{\pollis@caption}%
+  \else\pollis@captioned{\pollis@floatbox}{\pollis@caption}\fi\fi
   \endgroup\addvspace{\intextsep}}
 \renewenvironment{figure}[1][]{\pollis@floatbegin{figure}}{\pollis@floatend}
 \renewenvironment{table}[1][]{\pollis@floatbegin{table}}{\pollis@floatend}
@@ -147,8 +154,13 @@
   \begin{lrbox}{\pollis@marginbox}\begin{minipage}{\marginparwidth}\pollis@marginfont
   \def\@captype{table}\let\caption\pollis@margincaption}
   {\end{minipage}\end{lrbox}\pollis@placemargin}
-% Across the text and the margin
-\newenvironment{fullwidth}{\begin{adjustwidth*}{}{-\dimexpr\marginparwidth+\marginparsep\relax}}{\end{adjustwidth*}}
+% Across the text and the margin. The margin is on the right of every page (adjustwidth, not adjustwidth*, which
+% would widen an even page to the left). A figure or a table in it covers the margin too, so its caption goes below
+% it, in the margin's column
+\newif\ifpollis@fullwidth
+\newenvironment{fullwidth}
+  {\begin{adjustwidth}{}{-\dimexpr\marginparwidth+\marginparsep\relax}\pollis@fullwidthtrue}
+  {\end{adjustwidth}}
 
 % ---------------------------------------------------------------- what the document says about itself
 \def\pollis@subtitle{}
