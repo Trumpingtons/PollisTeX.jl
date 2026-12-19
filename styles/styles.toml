@@ -16,3 +16,7 @@ description = "The look of the Pollis vignettes: Source Sans Pro on one column o
 [tufte]
 title = "Tufte"
 description = "The layout of Edward Tufte's books, as in Algorithms for Optimization: a narrow column of text beside a wide margin for sidenotes, captions and small figures; TeX Gyre Pagella, headings in italics, black with one dark red."
+
+[tuftenew]
+title = "TufteNew"
+description = "The Tufte style for books, with chapters: each chapter from a new page, its number in small capitals above its title in italics, sections, figures and tables numbered within it (2.1, Table 2.1), and parts, each on a page of its own, to group the chapters of a long book."

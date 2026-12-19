@@ -40,7 +40,7 @@
 \fact{Purpose}{To typeset LaTeX documents from Julia with nothing else to install, and to give them a look chosen
   by name: the vignettes, reports and books of Pollis, and any document of the user's.}
 \fact{Styles}{Pollis, the look of the Pollis vignettes; Tufte, the layout of Edward Tufte's books, with a wide margin
-  for notes, captions and small figures; Classic, the look of the classic LaTeX textbook, in Latin Modern; Discreet, a quiet modern look in Libertinus, with
+  for notes, captions and small figures, and TufteNew, the same layout for books, with chapters; Classic, the look of the classic LaTeX textbook, in Latin Modern; Discreet, a quiet modern look in Libertinus, with
   greys and one muted blue. Beamer slides in the same four styles, so that a deck matches its report.}
 \fact{Citations}{Econometrica, The Journal of Finance, Journal of Financial Economics, American Economic Review, APA
   (7th edition), Chicago (author-date), IEEE and the Pollis vignettes' own, each chosen by name.}
@@ -152,6 +152,12 @@ Kochenderfer and Wheeler set their textbooks of algorithms in this layout, each 
 caption in the margin (\nmcite{kochenderfer2019}{Kochenderfer and Wheeler, 2019};
 \nmcite{kochenderfer2022}{Kochenderfer, Wheeler and Wray, 2022}); the Tufte style of PollisTeX sets algorithms and
 examples the same way.
+
+The TufteNew style is the Tufte style for books. It adds \fn{\textbackslash chapter}, each chapter from a new page
+with its number in small capitals above its title, and numbers sections, figures, tables, equations, algorithms and
+examples within their chapter: Section 2.1, Table 2.1. A part groups the chapters of a long book on a page of its own,
+and \fn{\textbackslash appendix} letters the chapters after it. The other styles have no chapters, so a document
+written with them is set in TufteNew alone; everything else is as in the Tufte style.
 
 \clearpage
 \begin{figure}[ht]

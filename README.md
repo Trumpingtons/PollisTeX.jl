@@ -22,7 +22,7 @@ r.problems                  # the errors and warnings, each with its file and li
 
 `\documentclass[style=NAME]{pollis}` chooses one of the styles `styles()` lists. Every style knows the same
 commands, so a document changes its look by changing its style alone: `pollis`, the look of the Pollis vignettes,
-`tufte`, after Edward Tufte's books, `classic`, the classic LaTeX textbook, or `discreet`, a quiet look. `\documentclass[style=NAME]{pollisslides}` makes beamer slides in the same styles, so a
+`tufte`, after Edward Tufte's books, `tuftenew`, the same for books with chapters, `classic`, the classic LaTeX textbook, or `discreet`, a quiet look. `\documentclass[style=NAME]{pollisslides}` makes beamer slides in the same styles, so a
 deck matches its report.
 
 `citations=NAME` chooses how `\citet`, `\citep` and `\bibliography` look (`econometrica`, `jf`, `apa` and others:
